@@ -1,0 +1,1399 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="light"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الملاحظات | Al-Molahazat</title>
+    
+    <!-- استيراد خط IBM Plex Sans Arabic من Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&amp;family=Aref+Ruqaa:wght@400;700&amp;family=Cairo:wght@400;600;700&amp;family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&amp;family=Tajawal:wght@400;500;700&amp;display=swap" rel="stylesheet">
+    
+    <!-- استيراد أيقونات Phosphor Icons الفاخرة -->
+    <script src="https://unpkg.com/@phosphor-icons/web" crossorigin="anonymous"></script><link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/regular/style.css"><link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/thin/style.css"><link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/light/style.css"><link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/bold/style.css"><link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/fill/style.css"><link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/duotone/style.css">
+    
+    <!-- استيراد Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- إعدادات Tailwind المخصصة للألوان والخطوط -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"IBM Plex Sans Arabic"', 'sans-serif'],
+                    },
+                    colors: {
+                        terracotta: {
+                            50: '#FDF9F8',
+                            100: '#F6EAE6', // لون البشرة الفاتح الدافئ
+                            200: '#EDD5CE',
+                            300: '#E0A99A', // التيراكوتا الناعم
+                            400: '#D48C79', // التيراكوتا الأساسي الفخم
+                            500: '#C2715B',
+                            600: '#A65843',
+                            700: '#884534',
+                            800: '#6E392C',
+                            900: '#593026',
+                        },
+                        gold: {
+                            400: '#D4AF37',
+                            500: '#C59B27',
+                        },
+                        oled: {
+                            bg: '#000000',     // أسود OLED حقيقي
+                            card: '#0A0A0A',   // بطاقات داكنة جداً
+                            hover: '#121212',  // عند التمرير
+                            border: '#1F1A19', // حدود داكنة دافئة
+                        }
+                    },
+                    boxShadow: {
+                        'luxury': '0 10px 40px -10px rgba(212, 140, 121, 0.15)',
+                        'luxury-sm': '0 4px 20px -2px rgba(212, 140, 121, 0.1)',
+                        'oled-glow': '0 0 25px -5px rgba(212, 140, 121, 0.12)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* تخصيص شريط التمرير (Scrollbar) ليتناسب مع الفخامة */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(212, 140, 121, 0.3);
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(212, 140, 121, 0.6);
+        }
+
+        /* تنسيقات محرر النصوص الغني */
+        [contenteditable="true"]:empty:before {
+            content: attr(data-placeholder);
+            color: #9ca3af;
+            pointer-events: none;
+            display: block;
+        }
+        .dark [contenteditable="true"]:empty:before {
+            color: #52525b;
+        }
+
+        /* تنسيق القوائم والتمييز داخل المحرر */
+        .editor-content ul {
+            list-style-type: disc;
+            padding-right: 1.5rem;
+            margin-top: 0.5rem;
+            margin-bottom: 0.5rem;
+        }
+        .editor-content ol {
+            list-style-type: decimal;
+            padding-right: 1.5rem;
+            margin-top: 0.5rem;
+            margin-bottom: 0.5rem;
+        }
+        .editor-content mark, .editor-content span[style*="background-color"] {
+            background-color: #F6EAE6 !important;
+            color: #884534 !important;
+            padding: 0.1rem 0.35rem;
+            border-radius: 0.375rem;
+            font-weight: 500;
+        }
+        .dark .editor-content mark, .dark .editor-content span[style*="background-color"] {
+            background-color: rgba(212, 140, 121, 0.25) !important;
+            color: #E0A99A !important;
+        }
+
+        /* تنسيق العناوين والاقتباسات وقوائم التحقق (Apple Notes Style) */
+        .editor-content h2 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-top: 1rem;
+            margin-bottom: 0.5rem;
+            color: #1c1917;
+        }
+        .dark .editor-content h2 {
+            color: #ffffff;
+        }
+        .editor-content blockquote {
+            border-right: 3px solid #D48C79;
+            padding-right: 1rem;
+            margin: 0.75rem 0;
+            color: #78716c;
+            font-style: italic;
+            background: rgba(212, 140, 121, 0.06);
+            padding-top: 0.4rem;
+            padding-bottom: 0.4rem;
+            border-radius: 0.5rem 0 0 0.5rem;
+        }
+        .dark .editor-content blockquote {
+            color: #a8a29e;
+            background: rgba(212, 140, 121, 0.08);
+        }
+        .checklist-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.6rem;
+            margin: 0.45rem 0;
+        }
+        .checklist-checkbox {
+            appearance: none;
+            -webkit-appearance: none;
+            width: 1.25rem;
+            height: 1.25rem;
+            border: 2px solid #D48C79;
+            border-radius: 9999px;
+            margin-top: 0.25rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            transition: all 0.2s ease;
+        }
+        .checklist-checkbox:checked {
+            background-color: #D48C79;
+            border-color: #D48C79;
+        }
+        .checklist-checkbox:checked::after {
+            content: "✓";
+            color: white;
+            font-size: 0.75rem;
+            font-weight: bold;
+        }
+        .checklist-item.completed .checklist-text {
+            text-decoration: line-through;
+            opacity: 0.55;
+        }
+        .editor-content img {
+            max-width: 100%;
+            border-radius: 1rem;
+            margin: 1rem 0;
+            border: 1px solid rgba(212, 140, 121, 0.25);
+            box-shadow: 0 8px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+
+        /* تنسيق الطباعة / تصدير PDF */
+        @media print {
+            body * { visibility: hidden; }
+            #notePaperCard, #notePaperCard * { visibility: visible; }
+            #notePaperCard {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+                box-shadow: none !important;
+                border: none !important;
+                background: white !important;
+                color: black !important;
+            }
+        }
+
+        /* حركات انتقال ناعمة */
+        .theme-transition {
+            transition: background-color 0.35s cubic-bezier(0.4, 0, 0.2, 1), 
+                        border-color 0.35s cubic-bezier(0.4, 0, 0.2, 1), 
+                        color 0.35s cubic-bezier(0.4, 0, 0.2, 1),
+                        box-shadow 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* تأثير زجاجي خفيف للشريط العلوي */
+        .glass-header {
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+    </style>
+<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:"IBM Plex Sans Arabic", sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.pointer-events-none{pointer-events:none}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.inset-0{inset:0px}.bottom-6{bottom:1.5rem}.left-1\/2{left:50%}.left-2\.5{left:0.625rem}.left-3{left:0.75rem}.right-3{right:0.75rem}.right-3\.5{right:0.875rem}.top-1\/2{top:50%}.z-20{z-index:20}.z-30{z-index:30}.z-50{z-index:50}.mx-1{margin-left:0.25rem;margin-right:0.25rem}.mb-2{margin-bottom:0.5rem}.mb-4{margin-bottom:1rem}.mb-5{margin-bottom:1.25rem}.mb-6{margin-bottom:1.5rem}.mb-1\.5{margin-bottom:0.375rem}.mb-3{margin-bottom:0.75rem}.mt-0\.5{margin-top:0.125rem}.line-clamp-1{overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:1}.line-clamp-2{overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}.flex{display:flex}.inline-flex{display:inline-flex}.hidden{display:none}.h-screen{height:100vh}.h-1{height:0.25rem}.h-10{height:2.5rem}.h-12{height:3rem}.h-16{height:4rem}.h-20{height:5rem}.h-6{height:1.5rem}.h-8{height:2rem}.min-h-\[75vh\]{min-height:75vh}.w-10{width:2.5rem}.w-12{width:3rem}.w-14{width:3.5rem}.w-16{width:4rem}.w-20{width:5rem}.w-6{width:1.5rem}.w-full{width:100%}.max-w-3xl{max-width:48rem}.max-w-sm{max-width:24rem}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.-translate-x-1\/2{--tw-translate-x:-50%;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.-translate-y-1\/2{--tw-translate-y:-50%;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.translate-y-4{--tw-translate-y:1rem;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.translate-y-0{--tw-translate-y:0px;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.transform{transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@keyframes spin{to{transform:rotate(360deg)}}.animate-spin{animation:spin 1s linear infinite}.cursor-pointer{cursor:pointer}.appearance-none{-webkit-appearance:none;appearance:none}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-center{align-items:center}.justify-end{justify-content:flex-end}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:0.25rem}.gap-1\.5{gap:0.375rem}.gap-2{gap:0.5rem}.gap-2\.5{gap:0.625rem}.gap-3{gap:0.75rem}.gap-4{gap:1rem}.space-y-2\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.625rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.625rem * var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.overflow-x-auto{overflow-x:auto}.overflow-y-auto{overflow-y:auto}.whitespace-pre-wrap{white-space:pre-wrap}.rounded-2xl{border-radius:1rem}.rounded-3xl{border-radius:1.5rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:0.5rem}.rounded-xl{border-radius:0.75rem}.border{border-width:1px}.border-y{border-top-width:1px;border-bottom-width:1px}.border-b{border-bottom-width:1px}.border-l{border-left-width:1px}.border-t{border-top-width:1px}.border-none{border-style:none}.border-red-200\/70{border-color:rgb(254 202 202 / 0.7)}.border-terracotta-100{--tw-border-opacity:1;border-color:rgb(246 234 230 / var(--tw-border-opacity, 1))}.border-terracotta-100\/80{border-color:rgb(246 234 230 / 0.8)}.border-terracotta-200{--tw-border-opacity:1;border-color:rgb(237 213 206 / var(--tw-border-opacity, 1))}.border-terracotta-200\/60{border-color:rgb(237 213 206 / 0.6)}.border-terracotta-200\/70{border-color:rgb(237 213 206 / 0.7)}.border-terracotta-200\/80{border-color:rgb(237 213 206 / 0.8)}.border-terracotta-300\/60{border-color:rgb(224 169 154 / 0.6)}.border-terracotta-400\/40{border-color:rgb(212 140 121 / 0.4)}.border-terracotta-200\/50{border-color:rgb(237 213 206 / 0.5)}.border-terracotta-400{--tw-border-opacity:1;border-color:rgb(212 140 121 / var(--tw-border-opacity, 1))}.bg-terracotta-50{--tw-bg-opacity:1;background-color:rgb(253 249 248 / var(--tw-bg-opacity, 1))}.bg-black\/50{background-color:rgb(0 0 0 / 0.5)}.bg-red-50{--tw-bg-opacity:1;background-color:rgb(254 242 242 / var(--tw-bg-opacity, 1))}.bg-red-500{--tw-bg-opacity:1;background-color:rgb(239 68 68 / var(--tw-bg-opacity, 1))}.bg-stone-900{--tw-bg-opacity:1;background-color:rgb(28 25 23 / var(--tw-bg-opacity, 1))}.bg-terracotta-100{--tw-bg-opacity:1;background-color:rgb(246 234 230 / var(--tw-bg-opacity, 1))}.bg-terracotta-100\/60{background-color:rgb(246 234 230 / 0.6)}.bg-terracotta-100\/80{background-color:rgb(246 234 230 / 0.8)}.bg-terracotta-400{--tw-bg-opacity:1;background-color:rgb(212 140 121 / var(--tw-bg-opacity, 1))}.bg-terracotta-50\/30{background-color:rgb(253 249 248 / 0.3)}.bg-terracotta-50\/40{background-color:rgb(253 249 248 / 0.4)}.bg-terracotta-50\/70{background-color:rgb(253 249 248 / 0.7)}.bg-transparent{background-color:transparent}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.bg-white\/70{background-color:rgb(255 255 255 / 0.7)}.bg-white\/80{background-color:rgb(255 255 255 / 0.8)}.bg-white\/85{background-color:rgb(255 255 255 / 0.85)}.bg-terracotta-100\/90{background-color:rgb(246 234 230 / 0.9)}.bg-gradient-to-br{background-image:linear-gradient(to bottom right, var(--tw-gradient-stops))}.bg-gradient-to-l{background-image:linear-gradient(to left, var(--tw-gradient-stops))}.from-terracotta-300{--tw-gradient-from:#E0A99A var(--tw-gradient-from-position);--tw-gradient-to:rgb(224 169 154 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-terracotta-400{--tw-gradient-from:#D48C79 var(--tw-gradient-from-position);--tw-gradient-to:rgb(212 140 121 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.to-terracotta-200{--tw-gradient-to:#EDD5CE var(--tw-gradient-to-position)}.to-terracotta-500{--tw-gradient-to:#C2715B var(--tw-gradient-to-position)}.p-1{padding:0.25rem}.p-2{padding:0.5rem}.p-3{padding:0.75rem}.p-4{padding:1rem}.p-6{padding:1.5rem}.p-8{padding:2rem}.px-2{padding-left:0.5rem;padding-right:0.5rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-2\.5{padding-top:0.625rem;padding-bottom:0.625rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.px-3\.5{padding-left:0.875rem;padding-right:0.875rem}.pb-3{padding-bottom:0.75rem}.pl-7{padding-left:1.75rem}.pl-9{padding-left:2.25rem}.pr-10{padding-right:2.5rem}.pr-8{padding-right:2rem}.text-center{text-align:center}.font-sans{font-family:"IBM Plex Sans Arabic", sans-serif}.text-2xl{font-size:1.5rem;line-height:2rem}.text-4xl{font-size:2.25rem;line-height:2.5rem}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:0.75rem;line-height:1rem}.font-bold{font-weight:700}.font-medium{font-weight:500}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.leading-relaxed{line-height:1.625}.leading-tight{line-height:1.25}.tracking-tight{letter-spacing:-0.025em}.tracking-widest{letter-spacing:0.1em}.text-stone-800{--tw-text-opacity:1;color:rgb(41 37 36 / var(--tw-text-opacity, 1))}.text-gold-500{--tw-text-opacity:1;color:rgb(197 155 39 / var(--tw-text-opacity, 1))}.text-red-400{--tw-text-opacity:1;color:rgb(248 113 113 / var(--tw-text-opacity, 1))}.text-red-500{--tw-text-opacity:1;color:rgb(239 68 68 / var(--tw-text-opacity, 1))}.text-stone-300{--tw-text-opacity:1;color:rgb(214 211 209 / var(--tw-text-opacity, 1))}.text-stone-400{--tw-text-opacity:1;color:rgb(168 162 158 / var(--tw-text-opacity, 1))}.text-stone-500{--tw-text-opacity:1;color:rgb(120 113 108 / var(--tw-text-opacity, 1))}.text-stone-600{--tw-text-opacity:1;color:rgb(87 83 78 / var(--tw-text-opacity, 1))}.text-stone-700{--tw-text-opacity:1;color:rgb(68 64 60 / var(--tw-text-opacity, 1))}.text-stone-900{--tw-text-opacity:1;color:rgb(28 25 23 / var(--tw-text-opacity, 1))}.text-terracotta-400{--tw-text-opacity:1;color:rgb(212 140 121 / var(--tw-text-opacity, 1))}.text-terracotta-500{--tw-text-opacity:1;color:rgb(194 113 91 / var(--tw-text-opacity, 1))}.text-terracotta-600{--tw-text-opacity:1;color:rgb(166 88 67 / var(--tw-text-opacity, 1))}.text-terracotta-700{--tw-text-opacity:1;color:rgb(136 69 52 / var(--tw-text-opacity, 1))}.text-terracotta-800{--tw-text-opacity:1;color:rgb(110 57 44 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.placeholder-stone-300::placeholder{--tw-placeholder-opacity:1;color:rgb(214 211 209 / var(--tw-placeholder-opacity, 1))}.placeholder-stone-400::placeholder{--tw-placeholder-opacity:1;color:rgb(168 162 158 / var(--tw-placeholder-opacity, 1))}.opacity-0{opacity:0}.opacity-100{opacity:1}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgb(0 0 0 / 0.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-inner{--tw-shadow:inset 0 2px 4px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:inset 0 2px 4px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-luxury{--tw-shadow:0 10px 40px -10px rgba(212, 140, 121, 0.15);--tw-shadow-colored:0 10px 40px -10px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-luxury-sm{--tw-shadow:0 4px 20px -2px rgba(212, 140, 121, 0.1);--tw-shadow-colored:0 4px 20px -2px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-md{--tw-shadow:0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color), 0 2px 4px -2px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.ring-1{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(1px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000)}.ring-terracotta-400\/30{--tw-ring-color:rgb(212 140 121 / 0.3)}.backdrop-blur-md{--tw-backdrop-blur:blur(12px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.backdrop-blur-sm{--tw-backdrop-blur:blur(4px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-colors{transition-property:color, background-color, border-color, fill, stroke, -webkit-text-decoration-color;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, -webkit-text-decoration-color;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-opacity{transition-property:opacity;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-transform{transition-property:transform;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.duration-300{transition-duration:300ms}.duration-200{transition-duration:200ms}.selection\:bg-terracotta-300 *::selection{--tw-bg-opacity:1;background-color:rgb(224 169 154 / var(--tw-bg-opacity, 1))}.selection\:text-stone-900 *::selection{--tw-text-opacity:1;color:rgb(28 25 23 / var(--tw-text-opacity, 1))}.selection\:bg-terracotta-300::selection{--tw-bg-opacity:1;background-color:rgb(224 169 154 / var(--tw-bg-opacity, 1))}.selection\:text-stone-900::selection{--tw-text-opacity:1;color:rgb(28 25 23 / var(--tw-text-opacity, 1))}.hover\:border-terracotta-300\/60:hover{border-color:rgb(224 169 154 / 0.6)}.hover\:bg-red-50:hover{--tw-bg-opacity:1;background-color:rgb(254 242 242 / var(--tw-bg-opacity, 1))}.hover\:bg-red-600:hover{--tw-bg-opacity:1;background-color:rgb(220 38 38 / var(--tw-bg-opacity, 1))}.hover\:bg-stone-100:hover{--tw-bg-opacity:1;background-color:rgb(245 245 244 / var(--tw-bg-opacity, 1))}.hover\:bg-terracotta-200:hover{--tw-bg-opacity:1;background-color:rgb(237 213 206 / var(--tw-bg-opacity, 1))}.hover\:bg-terracotta-500:hover{--tw-bg-opacity:1;background-color:rgb(194 113 91 / var(--tw-bg-opacity, 1))}.hover\:bg-white:hover{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.hover\:bg-terracotta-100:hover{--tw-bg-opacity:1;background-color:rgb(246 234 230 / var(--tw-bg-opacity, 1))}.hover\:bg-terracotta-100\/40:hover{background-color:rgb(246 234 230 / 0.4)}.hover\:text-red-500:hover{--tw-text-opacity:1;color:rgb(239 68 68 / var(--tw-text-opacity, 1))}.hover\:text-stone-600:hover{--tw-text-opacity:1;color:rgb(87 83 78 / var(--tw-text-opacity, 1))}.hover\:text-terracotta-500:hover{--tw-text-opacity:1;color:rgb(194 113 91 / var(--tw-text-opacity, 1))}.hover\:text-terracotta-600:hover{--tw-text-opacity:1;color:rgb(166 88 67 / var(--tw-text-opacity, 1))}.focus\:border-terracotta-400:focus{--tw-border-opacity:1;border-color:rgb(212 140 121 / var(--tw-border-opacity, 1))}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}.active\:scale-95:active{--tw-scale-x:.95;--tw-scale-y:.95;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.group:focus-within .group-focus-within\:text-terracotta-500{--tw-text-opacity:1;color:rgb(194 113 91 / var(--tw-text-opacity, 1))}.group:hover .group-hover\:text-terracotta-700{--tw-text-opacity:1;color:rgb(136 69 52 / var(--tw-text-opacity, 1))}.dark\:border-red-900\/40:is(.dark *){border-color:rgb(127 29 29 / 0.4)}.dark\:border-stone-900:is(.dark *){--tw-border-opacity:1;border-color:rgb(28 25 23 / var(--tw-border-opacity, 1))}.dark\:border-terracotta-400\/20:is(.dark *){border-color:rgb(212 140 121 / 0.2)}.dark\:border-terracotta-400\/25:is(.dark *){border-color:rgb(212 140 121 / 0.25)}.dark\:border-terracotta-400\/30:is(.dark *){border-color:rgb(212 140 121 / 0.3)}.dark\:border-terracotta-400\/40:is(.dark *){border-color:rgb(212 140 121 / 0.4)}.dark\:border-oled-border:is(.dark *){--tw-border-opacity:1;border-color:rgb(31 26 25 / var(--tw-border-opacity, 1))}.dark\:border-terracotta-400:is(.dark *){--tw-border-opacity:1;border-color:rgb(212 140 121 / var(--tw-border-opacity, 1))}.dark\:bg-oled-bg:is(.dark *){--tw-bg-opacity:1;background-color:rgb(0 0 0 / var(--tw-bg-opacity, 1))}.dark\:bg-oled-bg\/90:is(.dark *){background-color:rgb(0 0 0 / 0.9)}.dark\:bg-oled-card:is(.dark *){--tw-bg-opacity:1;background-color:rgb(10 10 10 / var(--tw-bg-opacity, 1))}.dark\:bg-oled-card\/40:is(.dark *){background-color:rgb(10 10 10 / 0.4)}.dark\:bg-oled-card\/80:is(.dark *){background-color:rgb(10 10 10 / 0.8)}.dark\:bg-oled-card\/90:is(.dark *){background-color:rgb(10 10 10 / 0.9)}.dark\:bg-oled-hover:is(.dark *){--tw-bg-opacity:1;background-color:rgb(18 18 18 / var(--tw-bg-opacity, 1))}.dark\:bg-red-950\/40:is(.dark *){background-color:rgb(69 10 10 / 0.4)}.dark\:bg-terracotta-400:is(.dark *){--tw-bg-opacity:1;background-color:rgb(212 140 121 / var(--tw-bg-opacity, 1))}.dark\:bg-terracotta-400\/15:is(.dark *){background-color:rgb(212 140 121 / 0.15)}.dark\:bg-oled-card\/60:is(.dark *){background-color:rgb(10 10 10 / 0.6)}.dark\:bg-terracotta-400\/20:is(.dark *){background-color:rgb(212 140 121 / 0.2)}.dark\:from-terracotta-400:is(.dark *){--tw-gradient-from:#D48C79 var(--tw-gradient-from-position);--tw-gradient-to:rgb(212 140 121 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.dark\:to-terracotta-800:is(.dark *){--tw-gradient-to:#6E392C var(--tw-gradient-to-position)}.dark\:text-stone-100:is(.dark *){--tw-text-opacity:1;color:rgb(245 245 244 / var(--tw-text-opacity, 1))}.dark\:text-gold-400:is(.dark *){--tw-text-opacity:1;color:rgb(212 175 55 / var(--tw-text-opacity, 1))}.dark\:text-oled-bg:is(.dark *){--tw-text-opacity:1;color:rgb(0 0 0 / var(--tw-text-opacity, 1))}.dark\:text-stone-200:is(.dark *){--tw-text-opacity:1;color:rgb(231 229 228 / var(--tw-text-opacity, 1))}.dark\:text-stone-300:is(.dark *){--tw-text-opacity:1;color:rgb(214 211 209 / var(--tw-text-opacity, 1))}.dark\:text-stone-400:is(.dark *){--tw-text-opacity:1;color:rgb(168 162 158 / var(--tw-text-opacity, 1))}.dark\:text-stone-500:is(.dark *){--tw-text-opacity:1;color:rgb(120 113 108 / var(--tw-text-opacity, 1))}.dark\:text-stone-600:is(.dark *){--tw-text-opacity:1;color:rgb(87 83 78 / var(--tw-text-opacity, 1))}.dark\:text-stone-700:is(.dark *){--tw-text-opacity:1;color:rgb(68 64 60 / var(--tw-text-opacity, 1))}.dark\:text-terracotta-200:is(.dark *){--tw-text-opacity:1;color:rgb(237 213 206 / var(--tw-text-opacity, 1))}.dark\:text-terracotta-300:is(.dark *){--tw-text-opacity:1;color:rgb(224 169 154 / var(--tw-text-opacity, 1))}.dark\:text-terracotta-400:is(.dark *){--tw-text-opacity:1;color:rgb(212 140 121 / var(--tw-text-opacity, 1))}.dark\:text-white:is(.dark *){--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.dark\:placeholder-stone-600:is(.dark *)::placeholder{--tw-placeholder-opacity:1;color:rgb(87 83 78 / var(--tw-placeholder-opacity, 1))}.dark\:placeholder-stone-700:is(.dark *)::placeholder{--tw-placeholder-opacity:1;color:rgb(68 64 60 / var(--tw-placeholder-opacity, 1))}.dark\:shadow-oled-glow:is(.dark *){--tw-shadow:0 0 25px -5px rgba(212, 140, 121, 0.12);--tw-shadow-colored:0 0 25px -5px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.dark\:hover\:border-terracotta-400\/40:hover:is(.dark *){border-color:rgb(212 140 121 / 0.4)}.dark\:hover\:bg-oled-hover:hover:is(.dark *){--tw-bg-opacity:1;background-color:rgb(18 18 18 / var(--tw-bg-opacity, 1))}.dark\:hover\:bg-red-950\/30:hover:is(.dark *){background-color:rgb(69 10 10 / 0.3)}.dark\:hover\:text-stone-200:hover:is(.dark *){--tw-text-opacity:1;color:rgb(231 229 228 / var(--tw-text-opacity, 1))}.dark\:hover\:text-terracotta-300:hover:is(.dark *){--tw-text-opacity:1;color:rgb(224 169 154 / var(--tw-text-opacity, 1))}.dark\:focus\:border-terracotta-400:focus:is(.dark *){--tw-border-opacity:1;border-color:rgb(212 140 121 / var(--tw-border-opacity, 1))}.group:focus-within .dark\:group-focus-within\:text-terracotta-400:is(.dark *){--tw-text-opacity:1;color:rgb(212 140 121 / var(--tw-text-opacity, 1))}.group:hover .dark\:group-hover\:text-terracotta-300:is(.dark *){--tw-text-opacity:1;color:rgb(224 169 154 / var(--tw-text-opacity, 1))}@media (min-width: 640px){.sm\:block{display:block}.sm\:inline{display:inline}.sm\:gap-3{gap:0.75rem}.sm\:p-10{padding:2.5rem}.sm\:p-8{padding:2rem}.sm\:px-8{padding-left:2rem;padding-right:2rem}.sm\:text-3xl{font-size:1.875rem;line-height:2.25rem}.sm\:text-lg{font-size:1.125rem;line-height:1.75rem}}@media (min-width: 768px){.md\:flex{display:flex}.md\:hidden{display:none}.md\:w-80{width:20rem}.md\:px-8{padding-left:2rem;padding-right:2rem}}@media (min-width: 1024px){.lg\:w-96{width:24rem}.lg\:p-12{padding:3rem}.lg\:text-4xl{font-size:2.25rem;line-height:2.5rem}}</style><style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:"IBM Plex Sans Arabic", sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.pointer-events-none{pointer-events:none}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.inset-0{inset:0px}.bottom-6{bottom:1.5rem}.left-1\/2{left:50%}.left-2\.5{left:0.625rem}.left-3{left:0.75rem}.right-3{right:0.75rem}.right-3\.5{right:0.875rem}.top-1\/2{top:50%}.z-20{z-index:20}.z-30{z-index:30}.z-50{z-index:50}.mx-1{margin-left:0.25rem;margin-right:0.25rem}.mb-2{margin-bottom:0.5rem}.mb-4{margin-bottom:1rem}.mb-5{margin-bottom:1.25rem}.mb-6{margin-bottom:1.5rem}.mb-1\.5{margin-bottom:0.375rem}.mb-3{margin-bottom:0.75rem}.line-clamp-1{overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:1}.line-clamp-2{overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}.flex{display:flex}.inline-flex{display:inline-flex}.hidden{display:none}.h-screen{height:100vh}.h-1{height:0.25rem}.h-10{height:2.5rem}.h-12{height:3rem}.h-16{height:4rem}.h-20{height:5rem}.h-6{height:1.5rem}.h-8{height:2rem}.h-14{height:3.5rem}.min-h-\[75vh\]{min-height:75vh}.w-10{width:2.5rem}.w-12{width:3rem}.w-14{width:3.5rem}.w-16{width:4rem}.w-20{width:5rem}.w-6{width:1.5rem}.w-full{width:100%}.max-w-3xl{max-width:48rem}.max-w-sm{max-width:24rem}.max-w-\[220px\]{max-width:220px}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.-translate-x-1\/2{--tw-translate-x:-50%;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.-translate-y-1\/2{--tw-translate-y:-50%;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.translate-y-4{--tw-translate-y:1rem;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.translate-y-0{--tw-translate-y:0px;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.transform{transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@keyframes spin{to{transform:rotate(360deg)}}.animate-spin{animation:spin 1s linear infinite}.cursor-pointer{cursor:pointer}.appearance-none{-webkit-appearance:none;appearance:none}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-center{align-items:center}.justify-end{justify-content:flex-end}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:0.25rem}.gap-1\.5{gap:0.375rem}.gap-2{gap:0.5rem}.gap-2\.5{gap:0.625rem}.gap-3{gap:0.75rem}.gap-4{gap:1rem}.space-y-2\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.625rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.625rem * var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.overflow-x-auto{overflow-x:auto}.overflow-y-auto{overflow-y:auto}.whitespace-pre-wrap{white-space:pre-wrap}.rounded-2xl{border-radius:1rem}.rounded-3xl{border-radius:1.5rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:0.5rem}.rounded-xl{border-radius:0.75rem}.border{border-width:1px}.border-y{border-top-width:1px;border-bottom-width:1px}.border-b{border-bottom-width:1px}.border-l{border-left-width:1px}.border-t{border-top-width:1px}.border-none{border-style:none}.border-red-200\/70{border-color:rgb(254 202 202 / 0.7)}.border-terracotta-100{--tw-border-opacity:1;border-color:rgb(246 234 230 / var(--tw-border-opacity, 1))}.border-terracotta-100\/80{border-color:rgb(246 234 230 / 0.8)}.border-terracotta-200{--tw-border-opacity:1;border-color:rgb(237 213 206 / var(--tw-border-opacity, 1))}.border-terracotta-200\/50{border-color:rgb(237 213 206 / 0.5)}.border-terracotta-200\/60{border-color:rgb(237 213 206 / 0.6)}.border-terracotta-200\/70{border-color:rgb(237 213 206 / 0.7)}.border-terracotta-200\/80{border-color:rgb(237 213 206 / 0.8)}.border-terracotta-300\/60{border-color:rgb(224 169 154 / 0.6)}.border-terracotta-400{--tw-border-opacity:1;border-color:rgb(212 140 121 / var(--tw-border-opacity, 1))}.border-terracotta-400\/40{border-color:rgb(212 140 121 / 0.4)}.bg-terracotta-50{--tw-bg-opacity:1;background-color:rgb(253 249 248 / var(--tw-bg-opacity, 1))}.bg-black\/50{background-color:rgb(0 0 0 / 0.5)}.bg-red-50{--tw-bg-opacity:1;background-color:rgb(254 242 242 / var(--tw-bg-opacity, 1))}.bg-red-500{--tw-bg-opacity:1;background-color:rgb(239 68 68 / var(--tw-bg-opacity, 1))}.bg-stone-900{--tw-bg-opacity:1;background-color:rgb(28 25 23 / var(--tw-bg-opacity, 1))}.bg-terracotta-100{--tw-bg-opacity:1;background-color:rgb(246 234 230 / var(--tw-bg-opacity, 1))}.bg-terracotta-100\/60{background-color:rgb(246 234 230 / 0.6)}.bg-terracotta-100\/80{background-color:rgb(246 234 230 / 0.8)}.bg-terracotta-400{--tw-bg-opacity:1;background-color:rgb(212 140 121 / var(--tw-bg-opacity, 1))}.bg-terracotta-50\/30{background-color:rgb(253 249 248 / 0.3)}.bg-terracotta-50\/40{background-color:rgb(253 249 248 / 0.4)}.bg-terracotta-50\/70{background-color:rgb(253 249 248 / 0.7)}.bg-transparent{background-color:transparent}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.bg-white\/70{background-color:rgb(255 255 255 / 0.7)}.bg-white\/80{background-color:rgb(255 255 255 / 0.8)}.bg-white\/85{background-color:rgb(255 255 255 / 0.85)}.bg-terracotta-100\/90{background-color:rgb(246 234 230 / 0.9)}.bg-gradient-to-br{background-image:linear-gradient(to bottom right, var(--tw-gradient-stops))}.bg-gradient-to-l{background-image:linear-gradient(to left, var(--tw-gradient-stops))}.from-terracotta-300{--tw-gradient-from:#E0A99A var(--tw-gradient-from-position);--tw-gradient-to:rgb(224 169 154 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-terracotta-400{--tw-gradient-from:#D48C79 var(--tw-gradient-from-position);--tw-gradient-to:rgb(212 140 121 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.to-terracotta-200{--tw-gradient-to:#EDD5CE var(--tw-gradient-to-position)}.to-terracotta-500{--tw-gradient-to:#C2715B var(--tw-gradient-to-position)}.p-1{padding:0.25rem}.p-2{padding:0.5rem}.p-3{padding:0.75rem}.p-4{padding:1rem}.p-6{padding:1.5rem}.p-8{padding:2rem}.px-2{padding-left:0.5rem;padding-right:0.5rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-3\.5{padding-left:0.875rem;padding-right:0.875rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-2\.5{padding-top:0.625rem;padding-bottom:0.625rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.py-16{padding-top:4rem;padding-bottom:4rem}.px-2\.5{padding-left:0.625rem;padding-right:0.625rem}.pb-3{padding-bottom:0.75rem}.pl-7{padding-left:1.75rem}.pl-9{padding-left:2.25rem}.pr-10{padding-right:2.5rem}.pr-8{padding-right:2rem}.text-center{text-align:center}.font-sans{font-family:"IBM Plex Sans Arabic", sans-serif}.text-2xl{font-size:1.5rem;line-height:2rem}.text-4xl{font-size:2.25rem;line-height:2.5rem}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:0.75rem;line-height:1rem}.text-3xl{font-size:1.875rem;line-height:2.25rem}.font-bold{font-weight:700}.font-medium{font-weight:500}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.leading-relaxed{line-height:1.625}.leading-tight{line-height:1.25}.tracking-tight{letter-spacing:-0.025em}.tracking-widest{letter-spacing:0.1em}.text-stone-800{--tw-text-opacity:1;color:rgb(41 37 36 / var(--tw-text-opacity, 1))}.text-gold-500{--tw-text-opacity:1;color:rgb(197 155 39 / var(--tw-text-opacity, 1))}.text-red-400{--tw-text-opacity:1;color:rgb(248 113 113 / var(--tw-text-opacity, 1))}.text-red-500{--tw-text-opacity:1;color:rgb(239 68 68 / var(--tw-text-opacity, 1))}.text-stone-300{--tw-text-opacity:1;color:rgb(214 211 209 / var(--tw-text-opacity, 1))}.text-stone-400{--tw-text-opacity:1;color:rgb(168 162 158 / var(--tw-text-opacity, 1))}.text-stone-500{--tw-text-opacity:1;color:rgb(120 113 108 / var(--tw-text-opacity, 1))}.text-stone-600{--tw-text-opacity:1;color:rgb(87 83 78 / var(--tw-text-opacity, 1))}.text-stone-700{--tw-text-opacity:1;color:rgb(68 64 60 / var(--tw-text-opacity, 1))}.text-stone-900{--tw-text-opacity:1;color:rgb(28 25 23 / var(--tw-text-opacity, 1))}.text-terracotta-400{--tw-text-opacity:1;color:rgb(212 140 121 / var(--tw-text-opacity, 1))}.text-terracotta-500{--tw-text-opacity:1;color:rgb(194 113 91 / var(--tw-text-opacity, 1))}.text-terracotta-600{--tw-text-opacity:1;color:rgb(166 88 67 / var(--tw-text-opacity, 1))}.text-terracotta-700{--tw-text-opacity:1;color:rgb(136 69 52 / var(--tw-text-opacity, 1))}.text-terracotta-800{--tw-text-opacity:1;color:rgb(110 57 44 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.placeholder-stone-300::placeholder{--tw-placeholder-opacity:1;color:rgb(214 211 209 / var(--tw-placeholder-opacity, 1))}.placeholder-stone-400::placeholder{--tw-placeholder-opacity:1;color:rgb(168 162 158 / var(--tw-placeholder-opacity, 1))}.opacity-0{opacity:0}.opacity-100{opacity:1}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgb(0 0 0 / 0.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-inner{--tw-shadow:inset 0 2px 4px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:inset 0 2px 4px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-luxury{--tw-shadow:0 10px 40px -10px rgba(212, 140, 121, 0.15);--tw-shadow-colored:0 10px 40px -10px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-luxury-sm{--tw-shadow:0 4px 20px -2px rgba(212, 140, 121, 0.1);--tw-shadow-colored:0 4px 20px -2px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-md{--tw-shadow:0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color), 0 2px 4px -2px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.ring-1{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(1px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000)}.ring-terracotta-400\/30{--tw-ring-color:rgb(212 140 121 / 0.3)}.backdrop-blur-md{--tw-backdrop-blur:blur(12px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.backdrop-blur-sm{--tw-backdrop-blur:blur(4px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-colors{transition-property:color, background-color, border-color, fill, stroke, -webkit-text-decoration-color;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, -webkit-text-decoration-color;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-opacity{transition-property:opacity;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-transform{transition-property:transform;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.duration-300{transition-duration:300ms}.selection\:bg-terracotta-300 *::selection{--tw-bg-opacity:1;background-color:rgb(224 169 154 / var(--tw-bg-opacity, 1))}.selection\:text-stone-900 *::selection{--tw-text-opacity:1;color:rgb(28 25 23 / var(--tw-text-opacity, 1))}.selection\:bg-terracotta-300::selection{--tw-bg-opacity:1;background-color:rgb(224 169 154 / var(--tw-bg-opacity, 1))}.selection\:text-stone-900::selection{--tw-text-opacity:1;color:rgb(28 25 23 / var(--tw-text-opacity, 1))}.hover\:bg-red-50:hover{--tw-bg-opacity:1;background-color:rgb(254 242 242 / var(--tw-bg-opacity, 1))}.hover\:bg-red-600:hover{--tw-bg-opacity:1;background-color:rgb(220 38 38 / var(--tw-bg-opacity, 1))}.hover\:bg-stone-100:hover{--tw-bg-opacity:1;background-color:rgb(245 245 244 / var(--tw-bg-opacity, 1))}.hover\:bg-terracotta-100:hover{--tw-bg-opacity:1;background-color:rgb(246 234 230 / var(--tw-bg-opacity, 1))}.hover\:bg-terracotta-200:hover{--tw-bg-opacity:1;background-color:rgb(237 213 206 / var(--tw-bg-opacity, 1))}.hover\:bg-terracotta-500:hover{--tw-bg-opacity:1;background-color:rgb(194 113 91 / var(--tw-bg-opacity, 1))}.hover\:bg-white:hover{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.hover\:text-red-500:hover{--tw-text-opacity:1;color:rgb(239 68 68 / var(--tw-text-opacity, 1))}.hover\:text-stone-600:hover{--tw-text-opacity:1;color:rgb(87 83 78 / var(--tw-text-opacity, 1))}.hover\:text-terracotta-500:hover{--tw-text-opacity:1;color:rgb(194 113 91 / var(--tw-text-opacity, 1))}.hover\:text-terracotta-600:hover{--tw-text-opacity:1;color:rgb(166 88 67 / var(--tw-text-opacity, 1))}.focus\:border-terracotta-400:focus{--tw-border-opacity:1;border-color:rgb(212 140 121 / var(--tw-border-opacity, 1))}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}.active\:scale-95:active{--tw-scale-x:.95;--tw-scale-y:.95;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.group:focus-within .group-focus-within\:text-terracotta-500{--tw-text-opacity:1;color:rgb(194 113 91 / var(--tw-text-opacity, 1))}.group:hover .group-hover\:text-terracotta-700{--tw-text-opacity:1;color:rgb(136 69 52 / var(--tw-text-opacity, 1))}.dark\:border-red-900\/40:is(.dark *){border-color:rgb(127 29 29 / 0.4)}.dark\:border-stone-900:is(.dark *){--tw-border-opacity:1;border-color:rgb(28 25 23 / var(--tw-border-opacity, 1))}.dark\:border-terracotta-400\/20:is(.dark *){border-color:rgb(212 140 121 / 0.2)}.dark\:border-terracotta-400\/25:is(.dark *){border-color:rgb(212 140 121 / 0.25)}.dark\:border-terracotta-400\/30:is(.dark *){border-color:rgb(212 140 121 / 0.3)}.dark\:border-terracotta-400\/40:is(.dark *){border-color:rgb(212 140 121 / 0.4)}.dark\:border-terracotta-400:is(.dark *){--tw-border-opacity:1;border-color:rgb(212 140 121 / var(--tw-border-opacity, 1))}.dark\:bg-oled-bg:is(.dark *){--tw-bg-opacity:1;background-color:rgb(0 0 0 / var(--tw-bg-opacity, 1))}.dark\:bg-oled-bg\/90:is(.dark *){background-color:rgb(0 0 0 / 0.9)}.dark\:bg-oled-card:is(.dark *){--tw-bg-opacity:1;background-color:rgb(10 10 10 / var(--tw-bg-opacity, 1))}.dark\:bg-oled-card\/40:is(.dark *){background-color:rgb(10 10 10 / 0.4)}.dark\:bg-oled-card\/80:is(.dark *){background-color:rgb(10 10 10 / 0.8)}.dark\:bg-oled-card\/90:is(.dark *){background-color:rgb(10 10 10 / 0.9)}.dark\:bg-oled-hover:is(.dark *){--tw-bg-opacity:1;background-color:rgb(18 18 18 / var(--tw-bg-opacity, 1))}.dark\:bg-red-950\/40:is(.dark *){background-color:rgb(69 10 10 / 0.4)}.dark\:bg-terracotta-400:is(.dark *){--tw-bg-opacity:1;background-color:rgb(212 140 121 / var(--tw-bg-opacity, 1))}.dark\:bg-terracotta-400\/15:is(.dark *){background-color:rgb(212 140 121 / 0.15)}.dark\:bg-terracotta-400\/20:is(.dark *){background-color:rgb(212 140 121 / 0.2)}.dark\:from-terracotta-400:is(.dark *){--tw-gradient-from:#D48C79 var(--tw-gradient-from-position);--tw-gradient-to:rgb(212 140 121 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.dark\:to-terracotta-800:is(.dark *){--tw-gradient-to:#6E392C var(--tw-gradient-to-position)}.dark\:text-stone-100:is(.dark *){--tw-text-opacity:1;color:rgb(245 245 244 / var(--tw-text-opacity, 1))}.dark\:text-gold-400:is(.dark *){--tw-text-opacity:1;color:rgb(212 175 55 / var(--tw-text-opacity, 1))}.dark\:text-oled-bg:is(.dark *){--tw-text-opacity:1;color:rgb(0 0 0 / var(--tw-text-opacity, 1))}.dark\:text-stone-200:is(.dark *){--tw-text-opacity:1;color:rgb(231 229 228 / var(--tw-text-opacity, 1))}.dark\:text-stone-300:is(.dark *){--tw-text-opacity:1;color:rgb(214 211 209 / var(--tw-text-opacity, 1))}.dark\:text-stone-400:is(.dark *){--tw-text-opacity:1;color:rgb(168 162 158 / var(--tw-text-opacity, 1))}.dark\:text-stone-500:is(.dark *){--tw-text-opacity:1;color:rgb(120 113 108 / var(--tw-text-opacity, 1))}.dark\:text-stone-600:is(.dark *){--tw-text-opacity:1;color:rgb(87 83 78 / var(--tw-text-opacity, 1))}.dark\:text-stone-700:is(.dark *){--tw-text-opacity:1;color:rgb(68 64 60 / var(--tw-text-opacity, 1))}.dark\:text-terracotta-200:is(.dark *){--tw-text-opacity:1;color:rgb(237 213 206 / var(--tw-text-opacity, 1))}.dark\:text-terracotta-300:is(.dark *){--tw-text-opacity:1;color:rgb(224 169 154 / var(--tw-text-opacity, 1))}.dark\:text-terracotta-400:is(.dark *){--tw-text-opacity:1;color:rgb(212 140 121 / var(--tw-text-opacity, 1))}.dark\:text-white:is(.dark *){--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.dark\:placeholder-stone-600:is(.dark *)::placeholder{--tw-placeholder-opacity:1;color:rgb(87 83 78 / var(--tw-placeholder-opacity, 1))}.dark\:placeholder-stone-700:is(.dark *)::placeholder{--tw-placeholder-opacity:1;color:rgb(68 64 60 / var(--tw-placeholder-opacity, 1))}.dark\:shadow-oled-glow:is(.dark *){--tw-shadow:0 0 25px -5px rgba(212, 140, 121, 0.12);--tw-shadow-colored:0 0 25px -5px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.dark\:hover\:bg-oled-hover:hover:is(.dark *){--tw-bg-opacity:1;background-color:rgb(18 18 18 / var(--tw-bg-opacity, 1))}.dark\:hover\:bg-red-950\/30:hover:is(.dark *){background-color:rgb(69 10 10 / 0.3)}.dark\:hover\:text-stone-200:hover:is(.dark *){--tw-text-opacity:1;color:rgb(231 229 228 / var(--tw-text-opacity, 1))}.dark\:hover\:text-terracotta-300:hover:is(.dark *){--tw-text-opacity:1;color:rgb(224 169 154 / var(--tw-text-opacity, 1))}.dark\:focus\:border-terracotta-400:focus:is(.dark *){--tw-border-opacity:1;border-color:rgb(212 140 121 / var(--tw-border-opacity, 1))}.group:focus-within .dark\:group-focus-within\:text-terracotta-400:is(.dark *){--tw-text-opacity:1;color:rgb(212 140 121 / var(--tw-text-opacity, 1))}.group:hover .dark\:group-hover\:text-terracotta-300:is(.dark *){--tw-text-opacity:1;color:rgb(224 169 154 / var(--tw-text-opacity, 1))}@media (min-width: 640px){.sm\:block{display:block}.sm\:inline{display:inline}.sm\:gap-3{gap:0.75rem}.sm\:p-10{padding:2.5rem}.sm\:p-8{padding:2rem}.sm\:px-8{padding-left:2rem;padding-right:2rem}.sm\:text-3xl{font-size:1.875rem;line-height:2.25rem}.sm\:text-lg{font-size:1.125rem;line-height:1.75rem}}@media (min-width: 768px){.md\:flex{display:flex}.md\:hidden{display:none}.md\:w-80{width:20rem}.md\:px-8{padding-left:2rem;padding-right:2rem}}@media (min-width: 1024px){.lg\:w-96{width:24rem}.lg\:p-12{padding:3rem}.lg\:text-4xl{font-size:2.25rem;line-height:2.5rem}}</style><style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:"IBM Plex Sans Arabic", sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.pointer-events-none{pointer-events:none}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.inset-0{inset:0px}.bottom-6{bottom:1.5rem}.left-1\/2{left:50%}.left-2\.5{left:0.625rem}.left-3{left:0.75rem}.right-3{right:0.75rem}.right-3\.5{right:0.875rem}.top-1\/2{top:50%}.z-20{z-index:20}.z-30{z-index:30}.z-50{z-index:50}.mx-1{margin-left:0.25rem;margin-right:0.25rem}.mb-1\.5{margin-bottom:0.375rem}.mb-2{margin-bottom:0.5rem}.mb-3{margin-bottom:0.75rem}.mb-4{margin-bottom:1rem}.mb-5{margin-bottom:1.25rem}.mb-6{margin-bottom:1.5rem}.line-clamp-1{overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:1}.line-clamp-2{overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}.flex{display:flex}.hidden{display:none}.h-screen{height:100vh}.h-1{height:0.25rem}.h-10{height:2.5rem}.h-12{height:3rem}.h-16{height:4rem}.h-20{height:5rem}.h-6{height:1.5rem}.h-8{height:2rem}.h-14{height:3.5rem}.min-h-\[75vh\]{min-height:75vh}.w-10{width:2.5rem}.w-12{width:3rem}.w-14{width:3.5rem}.w-16{width:4rem}.w-20{width:5rem}.w-6{width:1.5rem}.w-full{width:100%}.max-w-3xl{max-width:48rem}.max-w-sm{max-width:24rem}.max-w-\[220px\]{max-width:220px}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.-translate-x-1\/2{--tw-translate-x:-50%;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.-translate-y-1\/2{--tw-translate-y:-50%;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.translate-y-4{--tw-translate-y:1rem;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.translate-y-0{--tw-translate-y:0px;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.transform{transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@keyframes spin{to{transform:rotate(360deg)}}.animate-spin{animation:spin 1s linear infinite}.cursor-pointer{cursor:pointer}.appearance-none{-webkit-appearance:none;appearance:none}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-center{align-items:center}.justify-end{justify-content:flex-end}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:0.25rem}.gap-1\.5{gap:0.375rem}.gap-2{gap:0.5rem}.gap-2\.5{gap:0.625rem}.gap-3{gap:0.75rem}.gap-4{gap:1rem}.space-y-2\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.625rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.625rem * var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.overflow-x-auto{overflow-x:auto}.overflow-y-auto{overflow-y:auto}.whitespace-pre-wrap{white-space:pre-wrap}.rounded-2xl{border-radius:1rem}.rounded-3xl{border-radius:1.5rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:0.5rem}.rounded-xl{border-radius:0.75rem}.border{border-width:1px}.border-y{border-top-width:1px;border-bottom-width:1px}.border-b{border-bottom-width:1px}.border-l{border-left-width:1px}.border-t{border-top-width:1px}.border-none{border-style:none}.border-red-200\/70{border-color:rgb(254 202 202 / 0.7)}.border-terracotta-100{--tw-border-opacity:1;border-color:rgb(246 234 230 / var(--tw-border-opacity, 1))}.border-terracotta-100\/80{border-color:rgb(246 234 230 / 0.8)}.border-terracotta-200{--tw-border-opacity:1;border-color:rgb(237 213 206 / var(--tw-border-opacity, 1))}.border-terracotta-200\/50{border-color:rgb(237 213 206 / 0.5)}.border-terracotta-200\/60{border-color:rgb(237 213 206 / 0.6)}.border-terracotta-200\/70{border-color:rgb(237 213 206 / 0.7)}.border-terracotta-200\/80{border-color:rgb(237 213 206 / 0.8)}.border-terracotta-300\/60{border-color:rgb(224 169 154 / 0.6)}.border-terracotta-400{--tw-border-opacity:1;border-color:rgb(212 140 121 / var(--tw-border-opacity, 1))}.border-terracotta-400\/40{border-color:rgb(212 140 121 / 0.4)}.bg-terracotta-50{--tw-bg-opacity:1;background-color:rgb(253 249 248 / var(--tw-bg-opacity, 1))}.bg-black\/50{background-color:rgb(0 0 0 / 0.5)}.bg-red-50{--tw-bg-opacity:1;background-color:rgb(254 242 242 / var(--tw-bg-opacity, 1))}.bg-red-500{--tw-bg-opacity:1;background-color:rgb(239 68 68 / var(--tw-bg-opacity, 1))}.bg-stone-900{--tw-bg-opacity:1;background-color:rgb(28 25 23 / var(--tw-bg-opacity, 1))}.bg-terracotta-100{--tw-bg-opacity:1;background-color:rgb(246 234 230 / var(--tw-bg-opacity, 1))}.bg-terracotta-100\/60{background-color:rgb(246 234 230 / 0.6)}.bg-terracotta-100\/80{background-color:rgb(246 234 230 / 0.8)}.bg-terracotta-100\/90{background-color:rgb(246 234 230 / 0.9)}.bg-terracotta-400{--tw-bg-opacity:1;background-color:rgb(212 140 121 / var(--tw-bg-opacity, 1))}.bg-terracotta-50\/30{background-color:rgb(253 249 248 / 0.3)}.bg-terracotta-50\/40{background-color:rgb(253 249 248 / 0.4)}.bg-terracotta-50\/70{background-color:rgb(253 249 248 / 0.7)}.bg-transparent{background-color:transparent}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.bg-white\/70{background-color:rgb(255 255 255 / 0.7)}.bg-white\/80{background-color:rgb(255 255 255 / 0.8)}.bg-white\/85{background-color:rgb(255 255 255 / 0.85)}.bg-gradient-to-br{background-image:linear-gradient(to bottom right, var(--tw-gradient-stops))}.bg-gradient-to-l{background-image:linear-gradient(to left, var(--tw-gradient-stops))}.from-terracotta-300{--tw-gradient-from:#E0A99A var(--tw-gradient-from-position);--tw-gradient-to:rgb(224 169 154 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-terracotta-400{--tw-gradient-from:#D48C79 var(--tw-gradient-from-position);--tw-gradient-to:rgb(212 140 121 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.to-terracotta-200{--tw-gradient-to:#EDD5CE var(--tw-gradient-to-position)}.to-terracotta-500{--tw-gradient-to:#C2715B var(--tw-gradient-to-position)}.p-1{padding:0.25rem}.p-2{padding:0.5rem}.p-3{padding:0.75rem}.p-4{padding:1rem}.p-6{padding:1.5rem}.p-8{padding:2rem}.px-2{padding-left:0.5rem;padding-right:0.5rem}.px-2\.5{padding-left:0.625rem;padding-right:0.625rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-3\.5{padding-left:0.875rem;padding-right:0.875rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-2\.5{padding-top:0.625rem;padding-bottom:0.625rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.py-16{padding-top:4rem;padding-bottom:4rem}.pb-3{padding-bottom:0.75rem}.pl-7{padding-left:1.75rem}.pl-9{padding-left:2.25rem}.pr-10{padding-right:2.5rem}.pr-8{padding-right:2rem}.text-center{text-align:center}.font-sans{font-family:"IBM Plex Sans Arabic", sans-serif}.text-2xl{font-size:1.5rem;line-height:2rem}.text-4xl{font-size:2.25rem;line-height:2.5rem}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:0.75rem;line-height:1rem}.text-3xl{font-size:1.875rem;line-height:2.25rem}.font-bold{font-weight:700}.font-medium{font-weight:500}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.leading-relaxed{line-height:1.625}.leading-tight{line-height:1.25}.tracking-tight{letter-spacing:-0.025em}.tracking-widest{letter-spacing:0.1em}.text-stone-800{--tw-text-opacity:1;color:rgb(41 37 36 / var(--tw-text-opacity, 1))}.text-gold-500{--tw-text-opacity:1;color:rgb(197 155 39 / var(--tw-text-opacity, 1))}.text-red-400{--tw-text-opacity:1;color:rgb(248 113 113 / var(--tw-text-opacity, 1))}.text-red-500{--tw-text-opacity:1;color:rgb(239 68 68 / var(--tw-text-opacity, 1))}.text-stone-300{--tw-text-opacity:1;color:rgb(214 211 209 / var(--tw-text-opacity, 1))}.text-stone-400{--tw-text-opacity:1;color:rgb(168 162 158 / var(--tw-text-opacity, 1))}.text-stone-500{--tw-text-opacity:1;color:rgb(120 113 108 / var(--tw-text-opacity, 1))}.text-stone-600{--tw-text-opacity:1;color:rgb(87 83 78 / var(--tw-text-opacity, 1))}.text-stone-700{--tw-text-opacity:1;color:rgb(68 64 60 / var(--tw-text-opacity, 1))}.text-stone-900{--tw-text-opacity:1;color:rgb(28 25 23 / var(--tw-text-opacity, 1))}.text-terracotta-400{--tw-text-opacity:1;color:rgb(212 140 121 / var(--tw-text-opacity, 1))}.text-terracotta-500{--tw-text-opacity:1;color:rgb(194 113 91 / var(--tw-text-opacity, 1))}.text-terracotta-600{--tw-text-opacity:1;color:rgb(166 88 67 / var(--tw-text-opacity, 1))}.text-terracotta-700{--tw-text-opacity:1;color:rgb(136 69 52 / var(--tw-text-opacity, 1))}.text-terracotta-800{--tw-text-opacity:1;color:rgb(110 57 44 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.placeholder-stone-300::placeholder{--tw-placeholder-opacity:1;color:rgb(214 211 209 / var(--tw-placeholder-opacity, 1))}.placeholder-stone-400::placeholder{--tw-placeholder-opacity:1;color:rgb(168 162 158 / var(--tw-placeholder-opacity, 1))}.opacity-0{opacity:0}.opacity-100{opacity:1}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgb(0 0 0 / 0.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-inner{--tw-shadow:inset 0 2px 4px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:inset 0 2px 4px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-luxury{--tw-shadow:0 10px 40px -10px rgba(212, 140, 121, 0.15);--tw-shadow-colored:0 10px 40px -10px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-luxury-sm{--tw-shadow:0 4px 20px -2px rgba(212, 140, 121, 0.1);--tw-shadow-colored:0 4px 20px -2px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-md{--tw-shadow:0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color), 0 2px 4px -2px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.ring-1{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(1px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000)}.ring-terracotta-400\/30{--tw-ring-color:rgb(212 140 121 / 0.3)}.backdrop-blur-md{--tw-backdrop-blur:blur(12px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.backdrop-blur-sm{--tw-backdrop-blur:blur(4px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-colors{transition-property:color, background-color, border-color, fill, stroke, -webkit-text-decoration-color;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, -webkit-text-decoration-color;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-opacity{transition-property:opacity;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-transform{transition-property:transform;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.duration-300{transition-duration:300ms}.selection\:bg-terracotta-300 *::selection{--tw-bg-opacity:1;background-color:rgb(224 169 154 / var(--tw-bg-opacity, 1))}.selection\:text-stone-900 *::selection{--tw-text-opacity:1;color:rgb(28 25 23 / var(--tw-text-opacity, 1))}.selection\:bg-terracotta-300::selection{--tw-bg-opacity:1;background-color:rgb(224 169 154 / var(--tw-bg-opacity, 1))}.selection\:text-stone-900::selection{--tw-text-opacity:1;color:rgb(28 25 23 / var(--tw-text-opacity, 1))}.hover\:bg-red-50:hover{--tw-bg-opacity:1;background-color:rgb(254 242 242 / var(--tw-bg-opacity, 1))}.hover\:bg-red-600:hover{--tw-bg-opacity:1;background-color:rgb(220 38 38 / var(--tw-bg-opacity, 1))}.hover\:bg-stone-100:hover{--tw-bg-opacity:1;background-color:rgb(245 245 244 / var(--tw-bg-opacity, 1))}.hover\:bg-terracotta-100:hover{--tw-bg-opacity:1;background-color:rgb(246 234 230 / var(--tw-bg-opacity, 1))}.hover\:bg-terracotta-200:hover{--tw-bg-opacity:1;background-color:rgb(237 213 206 / var(--tw-bg-opacity, 1))}.hover\:bg-terracotta-500:hover{--tw-bg-opacity:1;background-color:rgb(194 113 91 / var(--tw-bg-opacity, 1))}.hover\:bg-white:hover{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.hover\:text-red-500:hover{--tw-text-opacity:1;color:rgb(239 68 68 / var(--tw-text-opacity, 1))}.hover\:text-stone-600:hover{--tw-text-opacity:1;color:rgb(87 83 78 / var(--tw-text-opacity, 1))}.hover\:text-terracotta-500:hover{--tw-text-opacity:1;color:rgb(194 113 91 / var(--tw-text-opacity, 1))}.hover\:text-terracotta-600:hover{--tw-text-opacity:1;color:rgb(166 88 67 / var(--tw-text-opacity, 1))}.focus\:border-terracotta-400:focus{--tw-border-opacity:1;border-color:rgb(212 140 121 / var(--tw-border-opacity, 1))}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}.active\:scale-95:active{--tw-scale-x:.95;--tw-scale-y:.95;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.group:focus-within .group-focus-within\:text-terracotta-500{--tw-text-opacity:1;color:rgb(194 113 91 / var(--tw-text-opacity, 1))}.group:hover .group-hover\:text-terracotta-700{--tw-text-opacity:1;color:rgb(136 69 52 / var(--tw-text-opacity, 1))}.dark\:border-red-900\/40:is(.dark *){border-color:rgb(127 29 29 / 0.4)}.dark\:border-stone-900:is(.dark *){--tw-border-opacity:1;border-color:rgb(28 25 23 / var(--tw-border-opacity, 1))}.dark\:border-terracotta-400:is(.dark *){--tw-border-opacity:1;border-color:rgb(212 140 121 / var(--tw-border-opacity, 1))}.dark\:border-terracotta-400\/20:is(.dark *){border-color:rgb(212 140 121 / 0.2)}.dark\:border-terracotta-400\/25:is(.dark *){border-color:rgb(212 140 121 / 0.25)}.dark\:border-terracotta-400\/30:is(.dark *){border-color:rgb(212 140 121 / 0.3)}.dark\:border-terracotta-400\/40:is(.dark *){border-color:rgb(212 140 121 / 0.4)}.dark\:bg-oled-bg:is(.dark *){--tw-bg-opacity:1;background-color:rgb(0 0 0 / var(--tw-bg-opacity, 1))}.dark\:bg-oled-bg\/90:is(.dark *){background-color:rgb(0 0 0 / 0.9)}.dark\:bg-oled-card:is(.dark *){--tw-bg-opacity:1;background-color:rgb(10 10 10 / var(--tw-bg-opacity, 1))}.dark\:bg-oled-card\/40:is(.dark *){background-color:rgb(10 10 10 / 0.4)}.dark\:bg-oled-card\/80:is(.dark *){background-color:rgb(10 10 10 / 0.8)}.dark\:bg-oled-card\/90:is(.dark *){background-color:rgb(10 10 10 / 0.9)}.dark\:bg-oled-hover:is(.dark *){--tw-bg-opacity:1;background-color:rgb(18 18 18 / var(--tw-bg-opacity, 1))}.dark\:bg-red-950\/40:is(.dark *){background-color:rgb(69 10 10 / 0.4)}.dark\:bg-terracotta-400:is(.dark *){--tw-bg-opacity:1;background-color:rgb(212 140 121 / var(--tw-bg-opacity, 1))}.dark\:bg-terracotta-400\/15:is(.dark *){background-color:rgb(212 140 121 / 0.15)}.dark\:from-terracotta-400:is(.dark *){--tw-gradient-from:#D48C79 var(--tw-gradient-from-position);--tw-gradient-to:rgb(212 140 121 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.dark\:to-terracotta-800:is(.dark *){--tw-gradient-to:#6E392C var(--tw-gradient-to-position)}.dark\:text-stone-100:is(.dark *){--tw-text-opacity:1;color:rgb(245 245 244 / var(--tw-text-opacity, 1))}.dark\:text-gold-400:is(.dark *){--tw-text-opacity:1;color:rgb(212 175 55 / var(--tw-text-opacity, 1))}.dark\:text-oled-bg:is(.dark *){--tw-text-opacity:1;color:rgb(0 0 0 / var(--tw-text-opacity, 1))}.dark\:text-stone-200:is(.dark *){--tw-text-opacity:1;color:rgb(231 229 228 / var(--tw-text-opacity, 1))}.dark\:text-stone-300:is(.dark *){--tw-text-opacity:1;color:rgb(214 211 209 / var(--tw-text-opacity, 1))}.dark\:text-stone-400:is(.dark *){--tw-text-opacity:1;color:rgb(168 162 158 / var(--tw-text-opacity, 1))}.dark\:text-stone-500:is(.dark *){--tw-text-opacity:1;color:rgb(120 113 108 / var(--tw-text-opacity, 1))}.dark\:text-stone-600:is(.dark *){--tw-text-opacity:1;color:rgb(87 83 78 / var(--tw-text-opacity, 1))}.dark\:text-stone-700:is(.dark *){--tw-text-opacity:1;color:rgb(68 64 60 / var(--tw-text-opacity, 1))}.dark\:text-terracotta-200:is(.dark *){--tw-text-opacity:1;color:rgb(237 213 206 / var(--tw-text-opacity, 1))}.dark\:text-terracotta-300:is(.dark *){--tw-text-opacity:1;color:rgb(224 169 154 / var(--tw-text-opacity, 1))}.dark\:text-terracotta-400:is(.dark *){--tw-text-opacity:1;color:rgb(212 140 121 / var(--tw-text-opacity, 1))}.dark\:text-white:is(.dark *){--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.dark\:placeholder-stone-600:is(.dark *)::placeholder{--tw-placeholder-opacity:1;color:rgb(87 83 78 / var(--tw-placeholder-opacity, 1))}.dark\:placeholder-stone-700:is(.dark *)::placeholder{--tw-placeholder-opacity:1;color:rgb(68 64 60 / var(--tw-placeholder-opacity, 1))}.dark\:shadow-oled-glow:is(.dark *){--tw-shadow:0 0 25px -5px rgba(212, 140, 121, 0.12);--tw-shadow-colored:0 0 25px -5px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.dark\:hover\:bg-oled-hover:hover:is(.dark *){--tw-bg-opacity:1;background-color:rgb(18 18 18 / var(--tw-bg-opacity, 1))}.dark\:hover\:bg-red-950\/30:hover:is(.dark *){background-color:rgb(69 10 10 / 0.3)}.dark\:hover\:text-stone-200:hover:is(.dark *){--tw-text-opacity:1;color:rgb(231 229 228 / var(--tw-text-opacity, 1))}.dark\:hover\:text-terracotta-300:hover:is(.dark *){--tw-text-opacity:1;color:rgb(224 169 154 / var(--tw-text-opacity, 1))}.dark\:focus\:border-terracotta-400:focus:is(.dark *){--tw-border-opacity:1;border-color:rgb(212 140 121 / var(--tw-border-opacity, 1))}.group:focus-within .dark\:group-focus-within\:text-terracotta-400:is(.dark *){--tw-text-opacity:1;color:rgb(212 140 121 / var(--tw-text-opacity, 1))}.group:hover .dark\:group-hover\:text-terracotta-300:is(.dark *){--tw-text-opacity:1;color:rgb(224 169 154 / var(--tw-text-opacity, 1))}@media (min-width: 640px){.sm\:block{display:block}.sm\:inline{display:inline}.sm\:gap-3{gap:0.75rem}.sm\:p-10{padding:2.5rem}.sm\:p-8{padding:2rem}.sm\:px-8{padding-left:2rem;padding-right:2rem}.sm\:text-3xl{font-size:1.875rem;line-height:2.25rem}.sm\:text-lg{font-size:1.125rem;line-height:1.75rem}}@media (min-width: 768px){.md\:flex{display:flex}.md\:hidden{display:none}.md\:w-80{width:20rem}.md\:px-8{padding-left:2rem;padding-right:2rem}}@media (min-width: 1024px){.lg\:w-96{width:24rem}.lg\:p-12{padding:3rem}.lg\:text-4xl{font-size:2.25rem;line-height:2.5rem}}</style><style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:"IBM Plex Sans Arabic", sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.pointer-events-none{pointer-events:none}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.inset-0{inset:0px}.bottom-6{bottom:1.5rem}.left-1\/2{left:50%}.left-2\.5{left:0.625rem}.left-3{left:0.75rem}.right-3{right:0.75rem}.right-3\.5{right:0.875rem}.top-1\/2{top:50%}.z-10{z-index:10}.z-20{z-index:20}.z-30{z-index:30}.z-50{z-index:50}.mx-1{margin-left:0.25rem;margin-right:0.25rem}.mb-1\.5{margin-bottom:0.375rem}.mb-2{margin-bottom:0.5rem}.mb-4{margin-bottom:1rem}.mb-5{margin-bottom:1.25rem}.mb-6{margin-bottom:1.5rem}.mb-3{margin-bottom:0.75rem}.mt-0\.5{margin-top:0.125rem}.line-clamp-1{overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:1}.line-clamp-2{overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}.flex{display:flex}.inline-flex{display:inline-flex}.hidden{display:none}.h-1{height:0.25rem}.h-10{height:2.5rem}.h-12{height:3rem}.h-16{height:4rem}.h-20{height:5rem}.h-6{height:1.5rem}.h-8{height:2rem}.h-screen{height:100vh}.h-14{height:3.5rem}.min-h-\[75vh\]{min-height:75vh}.w-10{width:2.5rem}.w-12{width:3rem}.w-14{width:3.5rem}.w-16{width:4rem}.w-20{width:5rem}.w-6{width:1.5rem}.w-full{width:100%}.max-w-3xl{max-width:48rem}.max-w-sm{max-width:24rem}.max-w-xs{max-width:20rem}.max-w-\[220px\]{max-width:220px}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.-translate-x-1\/2{--tw-translate-x:-50%;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.-translate-y-1\/2{--tw-translate-y:-50%;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.translate-y-4{--tw-translate-y:1rem;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.translate-y-0{--tw-translate-y:0px;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.transform{transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@keyframes spin{to{transform:rotate(360deg)}}.animate-spin{animation:spin 1s linear infinite}.cursor-pointer{cursor:pointer}.appearance-none{-webkit-appearance:none;appearance:none}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-center{align-items:center}.justify-end{justify-content:flex-end}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:0.25rem}.gap-1\.5{gap:0.375rem}.gap-2{gap:0.5rem}.gap-2\.5{gap:0.625rem}.gap-3{gap:0.75rem}.gap-4{gap:1rem}.space-y-2\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.625rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.625rem * var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.overflow-x-auto{overflow-x:auto}.overflow-y-auto{overflow-y:auto}.whitespace-pre-wrap{white-space:pre-wrap}.rounded-2xl{border-radius:1rem}.rounded-3xl{border-radius:1.5rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:0.5rem}.rounded-xl{border-radius:0.75rem}.border{border-width:1px}.border-y{border-top-width:1px;border-bottom-width:1px}.border-b{border-bottom-width:1px}.border-l{border-left-width:1px}.border-t{border-top-width:1px}.border-none{border-style:none}.border-red-200\/70{border-color:rgb(254 202 202 / 0.7)}.border-terracotta-100{--tw-border-opacity:1;border-color:rgb(246 234 230 / var(--tw-border-opacity, 1))}.border-terracotta-100\/80{border-color:rgb(246 234 230 / 0.8)}.border-terracotta-200{--tw-border-opacity:1;border-color:rgb(237 213 206 / var(--tw-border-opacity, 1))}.border-terracotta-200\/50{border-color:rgb(237 213 206 / 0.5)}.border-terracotta-200\/60{border-color:rgb(237 213 206 / 0.6)}.border-terracotta-200\/70{border-color:rgb(237 213 206 / 0.7)}.border-terracotta-200\/80{border-color:rgb(237 213 206 / 0.8)}.border-terracotta-300\/60{border-color:rgb(224 169 154 / 0.6)}.border-terracotta-400{--tw-border-opacity:1;border-color:rgb(212 140 121 / var(--tw-border-opacity, 1))}.border-terracotta-400\/40{border-color:rgb(212 140 121 / 0.4)}.bg-black\/50{background-color:rgb(0 0 0 / 0.5)}.bg-red-50{--tw-bg-opacity:1;background-color:rgb(254 242 242 / var(--tw-bg-opacity, 1))}.bg-red-500{--tw-bg-opacity:1;background-color:rgb(239 68 68 / var(--tw-bg-opacity, 1))}.bg-stone-900{--tw-bg-opacity:1;background-color:rgb(28 25 23 / var(--tw-bg-opacity, 1))}.bg-terracotta-100{--tw-bg-opacity:1;background-color:rgb(246 234 230 / var(--tw-bg-opacity, 1))}.bg-terracotta-100\/60{background-color:rgb(246 234 230 / 0.6)}.bg-terracotta-100\/80{background-color:rgb(246 234 230 / 0.8)}.bg-terracotta-400{--tw-bg-opacity:1;background-color:rgb(212 140 121 / var(--tw-bg-opacity, 1))}.bg-terracotta-50{--tw-bg-opacity:1;background-color:rgb(253 249 248 / var(--tw-bg-opacity, 1))}.bg-terracotta-50\/30{background-color:rgb(253 249 248 / 0.3)}.bg-terracotta-50\/40{background-color:rgb(253 249 248 / 0.4)}.bg-terracotta-50\/70{background-color:rgb(253 249 248 / 0.7)}.bg-transparent{background-color:transparent}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.bg-white\/70{background-color:rgb(255 255 255 / 0.7)}.bg-white\/80{background-color:rgb(255 255 255 / 0.8)}.bg-white\/85{background-color:rgb(255 255 255 / 0.85)}.bg-terracotta-100\/90{background-color:rgb(246 234 230 / 0.9)}.bg-gradient-to-br{background-image:linear-gradient(to bottom right, var(--tw-gradient-stops))}.bg-gradient-to-l{background-image:linear-gradient(to left, var(--tw-gradient-stops))}.from-terracotta-300{--tw-gradient-from:#E0A99A var(--tw-gradient-from-position);--tw-gradient-to:rgb(224 169 154 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-terracotta-400{--tw-gradient-from:#D48C79 var(--tw-gradient-from-position);--tw-gradient-to:rgb(212 140 121 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.to-terracotta-200{--tw-gradient-to:#EDD5CE var(--tw-gradient-to-position)}.to-terracotta-500{--tw-gradient-to:#C2715B var(--tw-gradient-to-position)}.p-1{padding:0.25rem}.p-2{padding:0.5rem}.p-3{padding:0.75rem}.p-4{padding:1rem}.p-6{padding:1.5rem}.p-8{padding:2rem}.px-2{padding-left:0.5rem;padding-right:0.5rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-3\.5{padding-left:0.875rem;padding-right:0.875rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-2\.5{padding-top:0.625rem;padding-bottom:0.625rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.py-16{padding-top:4rem;padding-bottom:4rem}.px-2\.5{padding-left:0.625rem;padding-right:0.625rem}.pb-3{padding-bottom:0.75rem}.pl-7{padding-left:1.75rem}.pl-9{padding-left:2.25rem}.pr-10{padding-right:2.5rem}.pr-8{padding-right:2rem}.text-center{text-align:center}.font-sans{font-family:"IBM Plex Sans Arabic", sans-serif}.text-2xl{font-size:1.5rem;line-height:2rem}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-4xl{font-size:2.25rem;line-height:2.5rem}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:0.75rem;line-height:1rem}.font-bold{font-weight:700}.font-medium{font-weight:500}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.leading-relaxed{line-height:1.625}.leading-tight{line-height:1.25}.tracking-tight{letter-spacing:-0.025em}.tracking-widest{letter-spacing:0.1em}.text-gold-500{--tw-text-opacity:1;color:rgb(197 155 39 / var(--tw-text-opacity, 1))}.text-red-400{--tw-text-opacity:1;color:rgb(248 113 113 / var(--tw-text-opacity, 1))}.text-red-500{--tw-text-opacity:1;color:rgb(239 68 68 / var(--tw-text-opacity, 1))}.text-stone-300{--tw-text-opacity:1;color:rgb(214 211 209 / var(--tw-text-opacity, 1))}.text-stone-400{--tw-text-opacity:1;color:rgb(168 162 158 / var(--tw-text-opacity, 1))}.text-stone-500{--tw-text-opacity:1;color:rgb(120 113 108 / var(--tw-text-opacity, 1))}.text-stone-600{--tw-text-opacity:1;color:rgb(87 83 78 / var(--tw-text-opacity, 1))}.text-stone-700{--tw-text-opacity:1;color:rgb(68 64 60 / var(--tw-text-opacity, 1))}.text-stone-800{--tw-text-opacity:1;color:rgb(41 37 36 / var(--tw-text-opacity, 1))}.text-stone-900{--tw-text-opacity:1;color:rgb(28 25 23 / var(--tw-text-opacity, 1))}.text-terracotta-400{--tw-text-opacity:1;color:rgb(212 140 121 / var(--tw-text-opacity, 1))}.text-terracotta-500{--tw-text-opacity:1;color:rgb(194 113 91 / var(--tw-text-opacity, 1))}.text-terracotta-600{--tw-text-opacity:1;color:rgb(166 88 67 / var(--tw-text-opacity, 1))}.text-terracotta-700{--tw-text-opacity:1;color:rgb(136 69 52 / var(--tw-text-opacity, 1))}.text-terracotta-800{--tw-text-opacity:1;color:rgb(110 57 44 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.placeholder-stone-300::placeholder{--tw-placeholder-opacity:1;color:rgb(214 211 209 / var(--tw-placeholder-opacity, 1))}.placeholder-stone-400::placeholder{--tw-placeholder-opacity:1;color:rgb(168 162 158 / var(--tw-placeholder-opacity, 1))}.opacity-0{opacity:0}.opacity-100{opacity:1}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgb(0 0 0 / 0.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-inner{--tw-shadow:inset 0 2px 4px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:inset 0 2px 4px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-luxury{--tw-shadow:0 10px 40px -10px rgba(212, 140, 121, 0.15);--tw-shadow-colored:0 10px 40px -10px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-luxury-sm{--tw-shadow:0 4px 20px -2px rgba(212, 140, 121, 0.1);--tw-shadow-colored:0 4px 20px -2px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-md{--tw-shadow:0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color), 0 2px 4px -2px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.ring-1{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(1px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000)}.ring-terracotta-400\/30{--tw-ring-color:rgb(212 140 121 / 0.3)}.backdrop-blur-md{--tw-backdrop-blur:blur(12px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.backdrop-blur-sm{--tw-backdrop-blur:blur(4px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-colors{transition-property:color, background-color, border-color, fill, stroke, -webkit-text-decoration-color;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, -webkit-text-decoration-color;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-opacity{transition-property:opacity;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-transform{transition-property:transform;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.duration-300{transition-duration:300ms}.selection\:bg-terracotta-300 *::selection{--tw-bg-opacity:1;background-color:rgb(224 169 154 / var(--tw-bg-opacity, 1))}.selection\:text-stone-900 *::selection{--tw-text-opacity:1;color:rgb(28 25 23 / var(--tw-text-opacity, 1))}.selection\:bg-terracotta-300::selection{--tw-bg-opacity:1;background-color:rgb(224 169 154 / var(--tw-bg-opacity, 1))}.selection\:text-stone-900::selection{--tw-text-opacity:1;color:rgb(28 25 23 / var(--tw-text-opacity, 1))}.hover\:bg-red-50:hover{--tw-bg-opacity:1;background-color:rgb(254 242 242 / var(--tw-bg-opacity, 1))}.hover\:bg-red-600:hover{--tw-bg-opacity:1;background-color:rgb(220 38 38 / var(--tw-bg-opacity, 1))}.hover\:bg-stone-100:hover{--tw-bg-opacity:1;background-color:rgb(245 245 244 / var(--tw-bg-opacity, 1))}.hover\:bg-terracotta-100:hover{--tw-bg-opacity:1;background-color:rgb(246 234 230 / var(--tw-bg-opacity, 1))}.hover\:bg-terracotta-200:hover{--tw-bg-opacity:1;background-color:rgb(237 213 206 / var(--tw-bg-opacity, 1))}.hover\:bg-terracotta-500:hover{--tw-bg-opacity:1;background-color:rgb(194 113 91 / var(--tw-bg-opacity, 1))}.hover\:bg-white:hover{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.hover\:text-red-500:hover{--tw-text-opacity:1;color:rgb(239 68 68 / var(--tw-text-opacity, 1))}.hover\:text-stone-600:hover{--tw-text-opacity:1;color:rgb(87 83 78 / var(--tw-text-opacity, 1))}.hover\:text-terracotta-500:hover{--tw-text-opacity:1;color:rgb(194 113 91 / var(--tw-text-opacity, 1))}.hover\:text-terracotta-600:hover{--tw-text-opacity:1;color:rgb(166 88 67 / var(--tw-text-opacity, 1))}.focus\:border-terracotta-400:focus{--tw-border-opacity:1;border-color:rgb(212 140 121 / var(--tw-border-opacity, 1))}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}.active\:scale-95:active{--tw-scale-x:.95;--tw-scale-y:.95;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.group:focus-within .group-focus-within\:text-terracotta-500{--tw-text-opacity:1;color:rgb(194 113 91 / var(--tw-text-opacity, 1))}.group:hover .group-hover\:text-terracotta-700{--tw-text-opacity:1;color:rgb(136 69 52 / var(--tw-text-opacity, 1))}.dark\:border-red-900\/40:is(.dark *){border-color:rgb(127 29 29 / 0.4)}.dark\:border-stone-900:is(.dark *){--tw-border-opacity:1;border-color:rgb(28 25 23 / var(--tw-border-opacity, 1))}.dark\:border-terracotta-400\/20:is(.dark *){border-color:rgb(212 140 121 / 0.2)}.dark\:border-terracotta-400\/25:is(.dark *){border-color:rgb(212 140 121 / 0.25)}.dark\:border-terracotta-400\/30:is(.dark *){border-color:rgb(212 140 121 / 0.3)}.dark\:border-terracotta-400\/40:is(.dark *){border-color:rgb(212 140 121 / 0.4)}.dark\:border-terracotta-400:is(.dark *){--tw-border-opacity:1;border-color:rgb(212 140 121 / var(--tw-border-opacity, 1))}.dark\:bg-oled-bg:is(.dark *){--tw-bg-opacity:1;background-color:rgb(0 0 0 / var(--tw-bg-opacity, 1))}.dark\:bg-oled-bg\/90:is(.dark *){background-color:rgb(0 0 0 / 0.9)}.dark\:bg-oled-bg\/95:is(.dark *){background-color:rgb(0 0 0 / 0.95)}.dark\:bg-oled-card:is(.dark *){--tw-bg-opacity:1;background-color:rgb(10 10 10 / var(--tw-bg-opacity, 1))}.dark\:bg-oled-card\/40:is(.dark *){background-color:rgb(10 10 10 / 0.4)}.dark\:bg-oled-card\/80:is(.dark *){background-color:rgb(10 10 10 / 0.8)}.dark\:bg-oled-card\/90:is(.dark *){background-color:rgb(10 10 10 / 0.9)}.dark\:bg-oled-hover:is(.dark *){--tw-bg-opacity:1;background-color:rgb(18 18 18 / var(--tw-bg-opacity, 1))}.dark\:bg-red-950\/40:is(.dark *){background-color:rgb(69 10 10 / 0.4)}.dark\:bg-terracotta-400:is(.dark *){--tw-bg-opacity:1;background-color:rgb(212 140 121 / var(--tw-bg-opacity, 1))}.dark\:bg-terracotta-400\/15:is(.dark *){background-color:rgb(212 140 121 / 0.15)}.dark\:bg-terracotta-400\/20:is(.dark *){background-color:rgb(212 140 121 / 0.2)}.dark\:from-terracotta-400:is(.dark *){--tw-gradient-from:#D48C79 var(--tw-gradient-from-position);--tw-gradient-to:rgb(212 140 121 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.dark\:to-terracotta-800:is(.dark *){--tw-gradient-to:#6E392C var(--tw-gradient-to-position)}.dark\:text-gold-400:is(.dark *){--tw-text-opacity:1;color:rgb(212 175 55 / var(--tw-text-opacity, 1))}.dark\:text-oled-bg:is(.dark *){--tw-text-opacity:1;color:rgb(0 0 0 / var(--tw-text-opacity, 1))}.dark\:text-stone-100:is(.dark *){--tw-text-opacity:1;color:rgb(245 245 244 / var(--tw-text-opacity, 1))}.dark\:text-stone-200:is(.dark *){--tw-text-opacity:1;color:rgb(231 229 228 / var(--tw-text-opacity, 1))}.dark\:text-stone-300:is(.dark *){--tw-text-opacity:1;color:rgb(214 211 209 / var(--tw-text-opacity, 1))}.dark\:text-stone-400:is(.dark *){--tw-text-opacity:1;color:rgb(168 162 158 / var(--tw-text-opacity, 1))}.dark\:text-stone-500:is(.dark *){--tw-text-opacity:1;color:rgb(120 113 108 / var(--tw-text-opacity, 1))}.dark\:text-stone-600:is(.dark *){--tw-text-opacity:1;color:rgb(87 83 78 / var(--tw-text-opacity, 1))}.dark\:text-stone-700:is(.dark *){--tw-text-opacity:1;color:rgb(68 64 60 / var(--tw-text-opacity, 1))}.dark\:text-terracotta-200:is(.dark *){--tw-text-opacity:1;color:rgb(237 213 206 / var(--tw-text-opacity, 1))}.dark\:text-terracotta-300:is(.dark *){--tw-text-opacity:1;color:rgb(224 169 154 / var(--tw-text-opacity, 1))}.dark\:text-terracotta-400:is(.dark *){--tw-text-opacity:1;color:rgb(212 140 121 / var(--tw-text-opacity, 1))}.dark\:text-white:is(.dark *){--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.dark\:placeholder-stone-600:is(.dark *)::placeholder{--tw-placeholder-opacity:1;color:rgb(87 83 78 / var(--tw-placeholder-opacity, 1))}.dark\:placeholder-stone-700:is(.dark *)::placeholder{--tw-placeholder-opacity:1;color:rgb(68 64 60 / var(--tw-placeholder-opacity, 1))}.dark\:shadow-oled-glow:is(.dark *){--tw-shadow:0 0 25px -5px rgba(212, 140, 121, 0.12);--tw-shadow-colored:0 0 25px -5px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.dark\:hover\:bg-oled-hover:hover:is(.dark *){--tw-bg-opacity:1;background-color:rgb(18 18 18 / var(--tw-bg-opacity, 1))}.dark\:hover\:bg-red-950\/30:hover:is(.dark *){background-color:rgb(69 10 10 / 0.3)}.dark\:hover\:text-stone-200:hover:is(.dark *){--tw-text-opacity:1;color:rgb(231 229 228 / var(--tw-text-opacity, 1))}.dark\:hover\:text-terracotta-300:hover:is(.dark *){--tw-text-opacity:1;color:rgb(224 169 154 / var(--tw-text-opacity, 1))}.dark\:focus\:border-terracotta-400:focus:is(.dark *){--tw-border-opacity:1;border-color:rgb(212 140 121 / var(--tw-border-opacity, 1))}.group:focus-within .dark\:group-focus-within\:text-terracotta-400:is(.dark *){--tw-text-opacity:1;color:rgb(212 140 121 / var(--tw-text-opacity, 1))}.group:hover .dark\:group-hover\:text-terracotta-300:is(.dark *){--tw-text-opacity:1;color:rgb(224 169 154 / var(--tw-text-opacity, 1))}@media (min-width: 640px){.sm\:block{display:block}.sm\:inline{display:inline}.sm\:gap-3{gap:0.75rem}.sm\:p-10{padding:2.5rem}.sm\:p-8{padding:2rem}.sm\:px-8{padding-left:2rem;padding-right:2rem}.sm\:text-3xl{font-size:1.875rem;line-height:2.25rem}.sm\:text-lg{font-size:1.125rem;line-height:1.75rem}}@media (min-width: 768px){.md\:flex{display:flex}.md\:hidden{display:none}.md\:w-80{width:20rem}.md\:px-8{padding-left:2rem;padding-right:2rem}}@media (min-width: 1024px){.lg\:w-96{width:24rem}.lg\:p-12{padding:3rem}.lg\:text-4xl{font-size:2.25rem;line-height:2.5rem}}</style></head>
+<body class="font-sans antialiased bg-terracotta-50 text-stone-800 dark:bg-oled-bg dark:text-stone-100 theme-transition h-screen overflow-hidden flex flex-col selection:bg-terracotta-300 selection:text-stone-900">
+
+    <!-- الشريط العلوي (Header) -->
+    <header class="h-16 px-4 md:px-8 border-b border-terracotta-200/70 dark:border-terracotta-400/20 bg-white/85 dark:bg-oled-bg/90 glass-header flex items-center justify-between shrink-0 z-30 theme-transition">
+        
+        <!-- الشعار واسم التطبيق -->
+        <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-terracotta-300 to-terracotta-500 flex items-center justify-center text-white shadow-luxury-sm">
+                <i class="ph-fill ph-feather text-xl"></i>
+            </div>
+            <div>
+                <h1 class="text-xl font-bold tracking-tight text-stone-900 dark:text-white flex items-center gap-2">
+                    الملاحظات
+                    <span class="text-[10px] font-semibold uppercase tracking-widest px-2 py-0.5 rounded-full bg-terracotta-100 text-terracotta-700 dark:bg-terracotta-400/15 dark:text-terracotta-300 border border-terracotta-200 dark:border-terracotta-400/30">
+                        فـخـم
+                    </span>
+                </h1>
+                <p class="text-[11px] text-stone-400 dark:text-stone-500 hidden sm:block">مساحتك الخاصة لتدوين الأفكار برقي</p>
+            </div>
+        </div>
+
+        <!-- أدوات التحكم العلوية -->
+        <div class="flex items-center gap-2 sm:gap-3">
+            <!-- مؤشر الحفظ التلقائي -->
+            <div id="saveStatus" class="hidden md:flex items-center gap-1.5 text-xs text-stone-400 dark:text-stone-500 px-3 py-1.5 rounded-full bg-terracotta-50 dark:bg-oled-card border border-terracotta-100 dark:border-stone-900 theme-transition"><i class="ph ph-spinner animate-spin text-terracotta-500 text-sm"></i><span>جاري الحفظ...</span></div>
+
+            <!-- زر إضافة ملاحظة جديدة -->
+            <button onclick="createNewNote()" class="flex items-center gap-2 px-4 py-2 rounded-xl bg-terracotta-400 hover:bg-terracotta-500 active:scale-95 text-white font-medium text-sm shadow-luxury-sm transition-all cursor-pointer">
+                <i class="ph-bold ph-plus text-base"></i>
+                <span class="hidden sm:inline">ملاحظة جديدة</span>
+            </button>
+
+            <!-- زر التبديل السلس بين الوضع الفاتح ووضع OLED الداكن -->
+            <button id="themeToggle" onclick="toggleTheme()" aria-label="تبديل المظهر" class="relative w-14 h-8 rounded-full p-1 bg-terracotta-100 dark:bg-oled-card border border-terracotta-300/60 dark:border-terracotta-400/40 flex items-center transition-colors duration-300 cursor-pointer shadow-inner">
+                <div id="themeKnob" class="w-6 h-6 rounded-full bg-white dark:bg-terracotta-400 shadow-md transform transition-transform duration-300 flex items-center justify-center text-terracotta-500 dark:text-oled-bg" style="transform: translateX(0px);">
+                    <i id="themeIcon" class="ph-fill ph-sun text-sm"></i>
+                </div>
+            </button>
+        </div>
+    </header>
+
+    <!-- المحتوى الرئيسي (واجهة مقسمة بذكاء) -->
+    <main class="flex-1 flex overflow-hidden relative">
+        
+        <!-- القائمة الجانبية (قائمة الملاحظات والبحث والتصنيفات) -->
+        <aside id="sidebarPanel" class="w-full md:w-80 lg:w-96 border-l border-terracotta-200/70 dark:border-terracotta-400/20 bg-white dark:bg-oled-bg flex flex-col shrink-0 z-20 transition-all duration-300">
+            
+            <!-- شريط البحث -->
+            <div class="p-4 pb-3">
+                <div class="relative group">
+                    <i class="ph ph-magnifying-glass absolute right-3.5 top-1/2 -translate-y-1/2 text-stone-400 group-focus-within:text-terracotta-500 dark:group-focus-within:text-terracotta-400 transition-colors text-lg"></i>
+                    <input type="text" id="searchInput" oninput="handleSearch(this.value)" placeholder="ابحث في العناوين أو المحتوى..." class="w-full pr-10 pl-9 py-2.5 rounded-xl bg-terracotta-50/70 dark:bg-oled-card border border-terracotta-200/60 dark:border-terracotta-400/20 focus:border-terracotta-400 dark:focus:border-terracotta-400 focus:outline-none text-sm text-stone-800 dark:text-stone-100 placeholder-stone-400 dark:placeholder-stone-600 theme-transition">
+                    <button id="clearSearchBtn" onclick="clearSearch()" class="hidden absolute left-3 top-1/2 -translate-y-1/2 text-stone-400 hover:text-stone-600 dark:hover:text-stone-200">
+                        <i class="ph-fill ph-x-circle"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- شريط التصنيفات (Categories) -->
+            <div class="px-4 pb-3 flex items-center gap-1.5 overflow-x-auto no-scrollbar shrink-0" id="categoryFilters">
+                <button onclick="setCategoryFilter('الكل')" data-cat="الكل" class="cat-btn active px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-terracotta-400 text-white shadow-sm transition-all shrink-0 cursor-pointer">
+                    الكل
+                </button>
+                <button onclick="setCategoryFilter('أفكار')" data-cat="أفكار" class="cat-btn px-3.5 py-1.5 rounded-xl text-xs font-medium bg-terracotta-50 dark:bg-oled-card text-stone-600 dark:text-stone-400 hover:bg-terracotta-100 dark:hover:bg-oled-hover border border-terracotta-200/50 dark:border-stone-900 transition-all shrink-0 cursor-pointer">
+                    💡 أفكار
+                </button>
+                <button onclick="setCategoryFilter('مهام')" data-cat="مهام" class="cat-btn px-3.5 py-1.5 rounded-xl text-xs font-medium bg-terracotta-50 dark:bg-oled-card text-stone-600 dark:text-stone-400 hover:bg-terracotta-100 dark:hover:bg-oled-hover border border-terracotta-200/50 dark:border-stone-900 transition-all shrink-0 cursor-pointer">
+                    ✅ مهام
+                </button>
+                <button onclick="setCategoryFilter('شخصي')" data-cat="شخصي" class="cat-btn px-3.5 py-1.5 rounded-xl text-xs font-medium bg-terracotta-50 dark:bg-oled-card text-stone-600 dark:text-stone-400 hover:bg-terracotta-100 dark:hover:bg-oled-hover border border-terracotta-200/50 dark:border-stone-900 transition-all shrink-0 cursor-pointer">
+                    ✨ شخصي
+                </button>
+                <button onclick="setCategoryFilter('عمل')" data-cat="عمل" class="cat-btn px-3.5 py-1.5 rounded-xl text-xs font-medium bg-terracotta-50 dark:bg-oled-card text-stone-600 dark:text-stone-400 hover:bg-terracotta-100 dark:hover:bg-oled-hover border border-terracotta-200/50 dark:border-stone-900 transition-all shrink-0 cursor-pointer">
+                    💼 عمل
+                </button>
+                <button onclick="setCategoryFilter('المحذوفة')" data-cat="المحذوفة" class="cat-btn px-3.5 py-1.5 rounded-xl text-xs font-medium bg-terracotta-50 dark:bg-oled-card text-stone-600 dark:text-stone-400 hover:bg-terracotta-100 dark:hover:bg-oled-hover border border-terracotta-200/50 dark:border-stone-900 transition-all shrink-0 cursor-pointer">
+                    🗑️ المحذوفة
+                </button>
+            </div>
+
+            <!-- عداد الملاحظات -->
+            <div class="px-5 py-2 flex items-center justify-between text-[11px] font-medium text-stone-400 dark:text-stone-500 border-y border-terracotta-100/80 dark:border-stone-900 bg-terracotta-50/30 dark:bg-oled-card/40">
+                <span id="notesCountLabel">ملاحظة واحدة</span>
+                <span id="sortLabel">مرتبة حسب الأحدث والمثبتة</span>
+            </div>
+
+            <!-- قائمة بطاقات الملاحظات -->
+            <div id="notesListContainer" class="flex-1 overflow-y-auto p-3 space-y-2.5">
+                    <div onclick="selectNote('note_1796043092795_vu0k', true)" class="group p-4 rounded-2xl border transition-all cursor-pointer bg-terracotta-100/90 dark:bg-oled-card border-terracotta-400 dark:border-terracotta-400 shadow-luxury-sm ring-1 ring-terracotta-400/30">
+                        <div class="flex items-start justify-between gap-2 mb-1.5">
+                            <h3 style="font-family: " ibm="" plex="" sans="" arabic",="" sans-serif;"="" class="font-bold text-sm text-stone-900 dark:text-stone-100 line-clamp-1 group-hover:text-terracotta-700 dark:group-hover:text-terracotta-300 transition-colors">
+                                هلاا ولله
+                            </h3>
+                            <div class="flex items-center gap-1 shrink-0 mt-0.5">
+                                <i class="ph-fill ph-lock-simple text-terracotta-500 dark:text-terracotta-400 text-xs"></i>
+                                
+                            </div>
+                        </div>
+                        <p style="font-family: " ibm="" plex="" sans="" arabic",="" sans-serif;"="" class="text-xs text-stone-500 dark:text-stone-400 line-clamp-2 mb-3 leading-relaxed">
+                            🔒 ملاحظة محمية بكلمة مرور...
+                        </p>
+                        <div class="flex items-center justify-between text-[11px]">
+                            <span class="px-2.5 py-0.5 rounded-lg bg-terracotta-50 dark:bg-oled-bg text-terracotta-700 dark:text-terracotta-300 border border-terracotta-200/50 dark:border-terracotta-400/20 font-medium">
+                                💡 أفكار
+                            </span>
+                            <span class="text-stone-400 dark:text-stone-500">
+                                ٣٠ نوفمبر، ٠٣:٥٤ م
+                            </span>
+                        </div>
+                    </div>
+                </div>
+        </aside>
+
+        <!-- مساحة الكتابة والتحرير الواسعة (Editor Area) -->
+        <section id="editorPanel" class="flex-1 flex-col bg-terracotta-50/40 dark:bg-oled-bg relative overflow-hidden theme-transition flex">
+            
+            <!-- شريط أدوات المحرر العلوي -->
+            <div class="px-4 sm:px-8 py-3 border-b border-terracotta-200/60 dark:border-terracotta-400/20 bg-white/70 dark:bg-oled-card/80 backdrop-blur-md flex flex-wrap items-center justify-between gap-2 shrink-0 theme-transition">
+                
+                <!-- زر الرجوع للقائمة + التصنيف + الخط -->
+                <div class="flex items-center gap-2 flex-wrap">
+                    <button onclick="closeEditorMobile()" class="md:hidden p-2 rounded-xl bg-terracotta-100/80 dark:bg-oled-hover text-terracotta-700 dark:text-terracotta-300 hover:bg-terracotta-200 transition-colors">
+                        <i class="ph-bold ph-arrow-right text-lg"></i>
+                    </button>
+
+                    <!-- قائمة اختيار التصنيف للملاحظة الحالية -->
+                    <div class="relative flex items-center">
+                        <i class="ph ph-tag text-terracotta-500 dark:text-terracotta-400 absolute right-3 pointer-events-none"></i>
+                        <select id="noteCategorySelect" onchange="updateNoteCategory(this.value)" class="appearance-none pr-8 pl-7 py-1.5 rounded-xl bg-terracotta-100/60 dark:bg-oled-bg border border-terracotta-200/80 dark:border-terracotta-400/30 text-xs font-medium text-terracotta-800 dark:text-terracotta-200 focus:outline-none focus:border-terracotta-400 cursor-pointer theme-transition">
+                            <option value="أفكار">💡 أفكار</option>
+                            <option value="مهام">✅ مهام</option>
+                            <option value="شخصي">✨ شخصي</option>
+                            <option value="عمل">💼 عمل</option>
+                        </select>
+                        <i class="ph ph-caret-down text-xs text-terracotta-600 dark:text-terracotta-400 absolute left-2.5 pointer-events-none"></i>
+                    </div>
+
+                    <!-- قائمة اختيار نوع الخط الخاص بالملاحظة الحالية فقط -->
+                    <div class="relative flex items-center" title="تغيير خط هذه الملاحظة">
+                        <i class="ph ph-text-t text-terracotta-500 dark:text-terracotta-400 absolute right-3 pointer-events-none"></i>
+                        <select id="noteFontSelect" onchange="updateNoteFont(this.value)" class="appearance-none pr-8 pl-7 py-1.5 rounded-xl bg-terracotta-100/60 dark:bg-oled-bg border border-terracotta-200/80 dark:border-terracotta-400/30 text-xs font-medium text-terracotta-800 dark:text-terracotta-200 focus:outline-none focus:border-terracotta-400 cursor-pointer theme-transition">
+                            <option value="&quot;IBM Plex Sans Arabic&quot;, sans-serif">خط IBM الأساسي</option>
+                            <option value="&quot;Amiri&quot;, serif">خط أميري (أدبي)</option>
+                            <option value="&quot;Cairo&quot;, sans-serif">خط القاهرة (عصري)</option>
+                            <option value="&quot;Tajawal&quot;, sans-serif">خط تجوال (ناعم)</option>
+                            <option value="&quot;Aref Ruqaa&quot;, serif">خط عارف رقعة (فني)</option>
+                        </select>
+                        <i class="ph ph-caret-down text-xs text-terracotta-600 dark:text-terracotta-400 absolute left-2.5 pointer-events-none"></i>
+                    </div>
+                </div>
+
+                <!-- أدوات تنسيق النص المتقدمة (عناوين، قوائم تحقق، صور، اقتباس، تمييز) -->
+                <div class="flex items-center gap-1 bg-terracotta-50 dark:bg-oled-bg p-1 rounded-xl border border-terracotta-200/60 dark:border-terracotta-400/20 overflow-x-auto">
+                    <button onclick="insertChecklist()" title="قائمة تحقق تفاعلية (Checklist)" class="p-2 rounded-lg text-stone-600 dark:text-stone-300 hover:bg-white dark:hover:bg-oled-hover hover:text-terracotta-600 dark:hover:text-terracotta-300 transition-all cursor-pointer">
+                        <i class="ph-bold ph-check-square text-base"></i>
+                    </button>
+                    <button onclick="toggleHeading()" title="عنوان فرعي (Heading)" class="p-2 rounded-lg text-stone-600 dark:text-stone-300 hover:bg-white dark:hover:bg-oled-hover hover:text-terracotta-600 dark:hover:text-terracotta-300 transition-all cursor-pointer">
+                        <i class="ph-bold ph-text-h-two text-base"></i>
+                    </button>
+                    <button onclick="formatText('bold')" title="خط عريض (Bold)" class="p-2 rounded-lg text-stone-600 dark:text-stone-300 hover:bg-white dark:hover:bg-oled-hover hover:text-terracotta-600 dark:hover:text-terracotta-300 transition-all cursor-pointer">
+                        <i class="ph-bold ph-text-b text-base"></i>
+                    </button>
+                    <button onclick="formatText('italic')" title="خط مائل (Italic)" class="p-2 rounded-lg text-stone-600 dark:text-stone-300 hover:bg-white dark:hover:bg-oled-hover hover:text-terracotta-600 dark:hover:text-terracotta-300 transition-all cursor-pointer">
+                        <i class="ph-bold ph-text-italic text-base"></i>
+                    </button>
+                    <button onclick="formatText('insertUnorderedList')" title="قائمة نقطية" class="p-2 rounded-lg text-stone-600 dark:text-stone-300 hover:bg-white dark:hover:bg-oled-hover hover:text-terracotta-600 dark:hover:text-terracotta-300 transition-all cursor-pointer">
+                        <i class="ph-bold ph-list-bullets text-base"></i>
+                    </button>
+                    <button onclick="toggleBlockquote()" title="اقتباس" class="p-2 rounded-lg text-stone-600 dark:text-stone-300 hover:bg-white dark:hover:bg-oled-hover hover:text-terracotta-600 dark:hover:text-terracotta-300 transition-all cursor-pointer">
+                        <i class="ph-bold ph-quotes text-base"></i>
+                    </button>
+                    <button onclick="highlightText()" title="تمييز النص بلون التيراكوتا" class="p-2 rounded-lg text-stone-600 dark:text-stone-300 hover:bg-white dark:hover:bg-oled-hover hover:text-terracotta-600 dark:hover:text-terracotta-300 transition-all cursor-pointer">
+                        <i class="ph-bold ph-highlighter text-base"></i>
+                    </button>
+                    <button onclick="triggerImageUpload()" title="إدراج صورة" class="p-2 rounded-lg text-stone-600 dark:text-stone-300 hover:bg-white dark:hover:bg-oled-hover hover:text-terracotta-600 dark:hover:text-terracotta-300 transition-all cursor-pointer">
+                        <i class="ph-bold ph-image text-base"></i>
+                    </button>
+                    <input type="file" id="imageFileInput" accept="image/*" class="hidden" onchange="handleImageUpload(event)">
+                </div>
+
+                <!-- إجراءات الملاحظة (قفل، تثبيت، تصدير PDF، نسخ، حذف/استعادة) -->
+                <div class="flex items-center gap-1.5">
+                    <button id="restoreNoteBtn" onclick="restoreCurrentNote()" title="استعادة الملاحظة" class="hidden px-3 py-2 rounded-xl border border-terracotta-400 bg-terracotta-400 text-white text-xs font-semibold hover:bg-terracotta-500 transition-all cursor-pointer items-center gap-1">
+                        <i class="ph-bold ph-arrow-counter-clockwise text-sm"></i>
+                        <span>استعادة</span>
+                    </button>
+                    <button id="lockNoteBtn" onclick="openLockModal()" title="قفل الملاحظة بكلمة مرور" class="p-2 rounded-xl border border-terracotta-200/70 dark:border-terracotta-400/25 bg-white dark:bg-oled-bg text-stone-500 dark:text-stone-400 hover:text-terracotta-500 dark:hover:text-terracotta-300 transition-all cursor-pointer bg-terracotta-100 text-terracotta-600 border-terracotta-400 dark:bg-terracotta-400/20 dark:text-terracotta-300"><i class="ph-fill ph-lock-simple text-base"></i></button>
+                    <button id="pinNoteBtn" onclick="togglePinCurrentNote()" title="تثبيت في الأعلى" class="p-2 rounded-xl border border-terracotta-200/70 dark:border-terracotta-400/25 bg-white dark:bg-oled-bg text-stone-500 dark:text-stone-400 hover:text-terracotta-500 dark:hover:text-terracotta-300 transition-all cursor-pointer"><i class="ph ph-push-pin text-base"></i></button>
+                    <button onclick="exportNotePDF()" title="طباعة أو حفظ كـ PDF" class="p-2 rounded-xl border border-terracotta-200/70 dark:border-terracotta-400/25 bg-white dark:bg-oled-bg text-stone-500 dark:text-stone-400 hover:text-terracotta-500 dark:hover:text-terracotta-300 transition-all cursor-pointer">
+                        <i class="ph ph-export text-base"></i>
+                    </button>
+                    <button onclick="copyNoteContent()" title="نسخ النص" class="p-2 rounded-xl border border-terracotta-200/70 dark:border-terracotta-400/25 bg-white dark:bg-oled-bg text-stone-500 dark:text-stone-400 hover:text-terracotta-500 dark:hover:text-terracotta-300 transition-all cursor-pointer">
+                        <i class="ph ph-copy text-base"></i>
+                    </button>
+                    <button onclick="openDeleteModal()" title="حذف الملاحظة" class="p-2 rounded-xl border border-red-200/70 dark:border-red-900/40 bg-white dark:bg-oled-bg text-red-400 hover:bg-red-50 dark:hover:bg-red-950/30 hover:text-red-500 transition-all cursor-pointer">
+                        <i class="ph ph-trash text-base"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- شاشة القفل الخاصة بالملاحظات المحمية (Apple Notes Locked View) -->
+            <div id="lockedNoteOverlay" class="flex-1 flex-col items-center justify-center p-8 text-center bg-terracotta-50/70 dark:bg-oled-bg/95 backdrop-blur-md z-10 hidden">
+                <div class="w-16 h-16 rounded-2xl bg-terracotta-100 dark:bg-oled-card border border-terracotta-300/60 dark:border-terracotta-400/40 flex items-center justify-center text-terracotta-500 dark:text-terracotta-400 mb-4 shadow-luxury">
+                    <i class="ph-duotone ph-lock-key text-3xl"></i>
+                </div>
+                <h3 class="text-xl font-bold text-stone-900 dark:text-white mb-1.5">هذه الملاحظة مقفلة</h3>
+                <p class="text-xs text-stone-500 dark:text-stone-400 max-w-xs mb-5 leading-relaxed">أدخل كلمة المرور الخاصة بهذه الملاحظة لعرض محتواها أو تعديله.</p>
+                <form onsubmit="unlockCurrentNote(event)" class="w-full max-w-xs flex flex-col gap-3">
+                    <input type="password" id="unlockPasswordInput" placeholder="أدخل كلمة المرور..." class="w-full px-4 py-2.5 rounded-xl bg-white dark:bg-oled-card border border-terracotta-200 dark:border-terracotta-400/30 text-center text-sm text-stone-900 dark:text-white focus:outline-none focus:border-terracotta-400">
+                    <button type="submit" class="w-full py-2.5 rounded-xl bg-terracotta-400 hover:bg-terracotta-500 text-white text-sm font-semibold shadow-luxury-sm transition-all cursor-pointer">
+                        فتح القفل
+                    </button>
+                </form>
+            </div>
+
+            <!-- حاوية ورقة الكتابة الفاخرة -->
+            <div id="activeEditorContainer" class="flex-1 overflow-y-auto p-4 sm:p-8 lg:p-12 flex justify-center">
+                <div id="notePaperCard" class="w-full max-w-3xl bg-white dark:bg-oled-card rounded-3xl border border-terracotta-200/80 dark:border-terracotta-400/30 shadow-luxury dark:shadow-oled-glow p-6 sm:p-10 lg:p-12 flex flex-col min-h-[75vh] theme-transition">
+                    
+                    <!-- التاريخ والوقت -->
+                    <div class="flex items-center gap-2 text-xs text-terracotta-500 dark:text-terracotta-400 font-medium mb-4">
+                        <i class="ph ph-calendar-blank"></i>
+                        <span id="noteDateDisplay">الاثنين، ٣٠ نوفمبر ٢٠٢٦ في ٠٣:٥٤ م</span>
+                        <span class="mx-1 text-stone-300 dark:text-stone-700">•</span>
+                        <span id="notePinnedBadge" class="hidden items-center gap-1 text-gold-500 dark:text-gold-400">
+                            <i class="ph-fill ph-push-pin"></i> مثبتة
+                        </span>
+                        <span id="noteLockedBadge" class="items-center gap-1 text-terracotta-600 dark:text-terracotta-300 inline-flex">
+                            <i class="ph-fill ph-lock-simple"></i> محمية
+                        </span>
+                    </div>
+
+                    <!-- حقل عنوان الملاحظة -->
+                    <input type="text" id="noteTitleInput" oninput="handleNoteEdit()" placeholder="عنوان الملاحظة..." class="w-full text-2xl sm:text-3xl lg:text-4xl font-bold bg-transparent border-none focus:outline-none text-stone-900 dark:text-white placeholder-stone-300 dark:placeholder-stone-700 mb-6 leading-tight" style="font-family: &quot;IBM Plex Sans Arabic&quot;, sans-serif;">
+
+                    <!-- خط فاصل ذهبي/تيراكوتا رفيع -->
+                    <div class="w-16 h-1 rounded-full bg-gradient-to-l from-terracotta-400 to-terracotta-200 dark:from-terracotta-400 dark:to-terracotta-800 mb-6"></div>
+
+                    <!-- منطقة محتوى الملاحظة القابلة للتنسيق -->
+                    <div id="noteBodyEditor" contenteditable="true" oninput="handleNoteEdit()" onclick="handleEditorClick(event)" data-placeholder="ابدأ بكتابة أفكارك هنا بكل حرية وهدوء..." class="editor-content flex-1 w-full text-base sm:text-lg leading-relaxed text-stone-700 dark:text-stone-200 focus:outline-none whitespace-pre-wrap" style="font-family: &quot;IBM Plex Sans Arabic&quot;, sans-serif;"></div>
+
+                </div>
+            </div>
+
+            <!-- شريط الحالة السفلي (عداد الكلمات والأحرف) -->
+            <footer class="px-6 py-2.5 border-t border-terracotta-200/60 dark:border-terracotta-400/20 bg-white/80 dark:bg-oled-card/90 text-xs text-stone-500 dark:text-stone-400 flex items-center justify-between shrink-0 theme-transition">
+                <div class="flex items-center gap-4">
+                    <span class="flex items-center gap-1.5">
+                        <i class="ph ph-text-aa text-terracotta-500 dark:text-terracotta-400"></i>
+                        <strong id="wordCount" class="font-semibold text-stone-800 dark:text-stone-200">0</strong> كلمة
+                    </span>
+                    <span class="flex items-center gap-1.5">
+                        <i class="ph ph-keyboard text-terracotta-500 dark:text-terracotta-400"></i>
+                        <strong id="charCount" class="font-semibold text-stone-800 dark:text-stone-200">0</strong> حرف
+                    </span>
+                </div>
+                <div class="text-[11px] text-stone-400 dark:text-stone-600 hidden sm:block">
+                    تطبيق الملاحظات • تصميم تيراكوتا &amp; OLED
+                </div>
+            </footer>
+        </section>
+
+        <!-- حالة عدم وجود ملاحظة محددة (تظهر في الشاشات الكبيرة عند فراغ القائمة) -->
+        <section id="emptyStatePanel" class="flex-1 flex-col items-center justify-center p-8 text-center bg-terracotta-50/30 dark:bg-oled-bg hidden">
+            <div class="w-20 h-20 rounded-3xl bg-terracotta-100 dark:bg-oled-card border border-terracotta-200 dark:border-terracotta-400/30 flex items-center justify-center text-terracotta-500 dark:text-terracotta-400 mb-5 shadow-luxury">
+                <i class="ph-duotone ph-feather text-4xl"></i>
+            </div>
+            <h2 class="text-2xl font-bold text-stone-800 dark:text-white mb-2">ابدأ بتدوين أفكارك</h2>
+            <p class="text-sm text-stone-500 dark:text-stone-400 max-w-sm mb-6 leading-relaxed">مساحتك الخاصة فارغة وجاهزة لاستقبال خواطرك، مهامك، ومشاريعك القادمة بكل هدوء ورقي.</p>
+            <button onclick="createNewNote()" class="px-6 py-3 rounded-2xl bg-terracotta-400 hover:bg-terracotta-500 active:scale-95 text-white font-medium text-sm shadow-luxury transition-all cursor-pointer flex items-center gap-2">
+                <i class="ph-bold ph-plus"></i>
+                ملاحظة جديدة
+            </button>
+        </section>
+
+    </main>
+
+    <!-- نافذة تأكيد الحذف المخصصة (بديل أنيق لـ confirm) -->
+    <div id="deleteModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 backdrop-blur-sm p-4 transition-opacity">
+        <div class="bg-white dark:bg-oled-card border border-terracotta-200 dark:border-terracotta-400/30 rounded-3xl max-w-sm w-full p-6 shadow-2xl transform transition-all">
+            <div class="w-12 h-12 rounded-2xl bg-red-50 dark:bg-red-950/40 text-red-500 flex items-center justify-center mb-4">
+                <i class="ph-duotone ph-trash text-2xl"></i>
+            </div>
+            <h3 id="deleteModalTitle" class="text-lg font-bold text-stone-900 dark:text-white mb-2">حذف الملاحظة؟</h3>
+            <p id="deleteModalDesc" class="text-sm text-stone-500 dark:text-stone-400 mb-6 leading-relaxed">
+                سيتم نقل الملاحظة إلى سلة المحذوفات، ويمكنك استعادتها لاحقاً.
+            </p>
+            <div class="flex items-center justify-end gap-2.5">
+                <button onclick="closeDeleteModal()" class="px-4 py-2.5 rounded-xl text-sm font-medium text-stone-600 dark:text-stone-300 hover:bg-stone-100 dark:hover:bg-oled-hover transition-colors cursor-pointer">
+                    إلغاء
+                </button>
+                <button id="confirmDeleteBtn" onclick="confirmDeleteNote()" class="px-5 py-2.5 rounded-xl text-sm font-medium bg-red-500 hover:bg-red-600 text-white shadow-sm transition-colors cursor-pointer">
+                    نعم، احذفها
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- نافذة قفل/إزالة قفل الملاحظة بكلمة مرور -->
+    <div id="lockModal" class="fixed inset-0 z-50 items-center justify-center bg-black/50 backdrop-blur-sm p-4 transition-opacity hidden">
+        <div class="bg-white dark:bg-oled-card border border-terracotta-200 dark:border-terracotta-400/30 rounded-3xl max-w-sm w-full p-6 shadow-2xl transform transition-all">
+            <div class="w-12 h-12 rounded-2xl bg-terracotta-100 dark:bg-terracotta-400/15 text-terracotta-500 dark:text-terracotta-400 flex items-center justify-center mb-4">
+                <i class="ph-duotone ph-lock-key text-2xl"></i>
+            </div>
+            <h3 id="lockModalTitle" class="text-lg font-bold text-stone-900 dark:text-white mb-1.5">قفل الملاحظة بكلمة مرور</h3>
+            <p id="lockModalDesc" class="text-xs text-stone-500 dark:text-stone-400 mb-4 leading-relaxed">عيّن كلمة مرور لحماية محتوى هذه الملاحظة.</p>
+            <input type="password" id="setLockPasswordInput" placeholder="أدخل كلمة المرور..." class="w-full px-4 py-2.5 rounded-xl bg-terracotta-50/70 dark:bg-oled-bg border border-terracotta-200 dark:border-terracotta-400/30 text-sm text-stone-900 dark:text-white focus:outline-none focus:border-terracotta-400 mb-5">
+            <div class="flex items-center justify-end gap-2.5">
+                <button onclick="closeLockModal()" class="px-4 py-2.5 rounded-xl text-sm font-medium text-stone-600 dark:text-stone-300 hover:bg-stone-100 dark:hover:bg-oled-hover transition-colors cursor-pointer">
+                    إلغاء
+                </button>
+                <button onclick="saveNoteLock()" class="px-5 py-2.5 rounded-xl text-sm font-medium bg-terracotta-400 hover:bg-terracotta-500 text-white shadow-sm transition-colors cursor-pointer">
+                    حفظ
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- إشعار Toast أنيق -->
+    <div id="toastNotification" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none transition-all duration-300 opacity-0 translate-y-4">
+        <div class="px-5 py-3 rounded-2xl bg-stone-900 dark:bg-oled-card text-white border border-terracotta-400/40 shadow-luxury flex items-center gap-2.5 text-sm font-medium">
+            <i id="toastIcon" class="ph-fill ph-copy text-terracotta-400 text-lg"></i>
+            <span id="toastMessage">تم نسخ نص الملاحظة إلى الحافظة</span>
+        </div>
+    </div>
+
+    <!-- المنطق البرمجي الكامل للتطبيق -->
+    <script>
+        // مفاتيح التخزين المحلي
+        const STORAGE_KEY = 'al_molahazat_notes_v2';
+        const THEME_KEY = 'al_molahazat_theme_v1';
+
+        // حالة التطبيق (يبدأ فارغاً تماماً بدون أي ملاحظات افتراضية)
+        let notes = [];
+        let activeNoteId = null;
+        let currentCategory = 'الكل';
+        let searchQuery = '';
+        let saveTimeout = null;
+        let unlockedSessionIds = new Set(); // الملاحظات المفتوحة مؤقتاً في الجلسة الحالية
+
+        // ==========================================
+        // 1. إدارة المظهر (الفاتح / الداكن OLED)
+        // ==========================================
+        function initTheme() {
+            const savedTheme = localStorage.getItem(THEME_KEY) || 'light';
+            const html = document.documentElement;
+            if (savedTheme === 'dark') {
+                html.classList.add('dark');
+                html.classList.remove('light');
+                updateThemeUI(true);
+            } else {
+                html.classList.add('light');
+                html.classList.remove('dark');
+                updateThemeUI(false);
+            }
+        }
+
+        function toggleTheme() {
+            const html = document.documentElement;
+            const isDark = html.classList.toggle('dark');
+            if (isDark) {
+                html.classList.remove('light');
+                localStorage.setItem(THEME_KEY, 'dark');
+            } else {
+                html.classList.add('light');
+                localStorage.setItem(THEME_KEY, 'light');
+            }
+            updateThemeUI(isDark);
+        }
+
+        function updateThemeUI(isDark) {
+            const knob = document.getElementById('themeKnob');
+            const icon = document.getElementById('themeIcon');
+            if (!knob || !icon) return;
+
+            if (isDark) {
+                knob.style.transform = 'translateX(-24px)';
+                icon.className = 'ph-fill ph-moon-stars text-sm';
+            } else {
+                knob.style.transform = 'translateX(0px)';
+                icon.className = 'ph-fill ph-sun text-sm';
+            }
+        }
+
+        // ==========================================
+        // 2. إدارة البيانات (LocalStorage)
+        // ==========================================
+        function loadNotes() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (raw) {
+                    notes = JSON.parse(raw);
+                } else {
+                    notes = [];
+                }
+            } catch (e) {
+                notes = [];
+            }
+        }
+
+        function saveNotesToStorage() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(notes));
+                updateSaveIndicator('saved');
+            } catch (e) {
+                console.error('تعذر حفظ الملاحظات:', e);
+            }
+        }
+
+        function updateSaveIndicator(state) {
+            const el = document.getElementById('saveStatus');
+            if (!el) return;
+            if (state === 'saving') {
+                el.innerHTML = `<i class="ph ph-spinner animate-spin text-terracotta-500 text-sm"></i><span>جاري الحفظ...</span>`;
+            } else {
+                el.innerHTML = `<i class="ph-fill ph-check-circle text-terracotta-500 dark:text-terracotta-400 text-sm"></i><span>تم الحفظ تلقائياً</span>`;
+            }
+        }
+
+        // ==========================================
+        // 3. العمليات الأساسية على الملاحظات
+        // ==========================================
+        function createNewNote() {
+            const defaultCat = (currentCategory !== 'الكل' && currentCategory !== 'المحذوفة') ? currentCategory : 'أفكار';
+            if (currentCategory === 'المحذوفة') {
+                setCategoryFilter('الكل');
+            }
+            const newNote = {
+                id: 'note_' + Date.now() + '_' + Math.random().toString(36).substring(2, 6),
+                title: '',
+                content: '',
+                category: defaultCat,
+                fontFamily: '"IBM Plex Sans Arabic", sans-serif',
+                pinned: false,
+                locked: false,
+                password: '',
+                deleted: false,
+                updatedAt: Date.now()
+            };
+
+            notes.unshift(newNote);
+            saveNotesToStorage();
+            renderNotesList();
+            selectNote(newNote.id, true);
+
+            setTimeout(() => {
+                const titleInput = document.getElementById('noteTitleInput');
+                if (titleInput) titleInput.focus();
+            }, 50);
+
+            showToast('تم إنشاء ملاحظة جديدة', 'ph-plus-circle');
+        }
+
+        function selectNote(id, openMobileEditor = true) {
+            activeNoteId = id;
+            const note = notes.find(n => n.id === id);
+            if (!note) {
+                updateEmptyState();
+                return;
+            }
+
+            const editorPanel = document.getElementById('editorPanel');
+            const emptyPanel = document.getElementById('emptyStatePanel');
+            const sidebarPanel = document.getElementById('sidebarPanel');
+
+            if (editorPanel) {
+                editorPanel.classList.remove('hidden');
+                editorPanel.classList.add('flex');
+            }
+            if (emptyPanel) {
+                emptyPanel.classList.add('hidden');
+                emptyPanel.classList.remove('md:flex');
+            }
+
+            if (openMobileEditor && window.innerWidth < 768 && sidebarPanel) {
+                sidebarPanel.classList.add('hidden');
+            }
+
+            // التحقق من حالة القفل
+            const isLocked = note.locked && !unlockedSessionIds.has(note.id);
+            const lockedOverlay = document.getElementById('lockedNoteOverlay');
+            const activeContainer = document.getElementById('activeEditorContainer');
+            if (isLocked) {
+                lockedOverlay.classList.remove('hidden');
+                lockedOverlay.classList.add('flex');
+                activeContainer.classList.add('hidden');
+                document.getElementById('unlockPasswordInput').value = '';
+            } else {
+                lockedOverlay.classList.add('hidden');
+                lockedOverlay.classList.remove('flex');
+                activeContainer.classList.remove('hidden');
+            }
+
+            // زر الاستعادة في سلة المحذوفات
+            const restoreBtn = document.getElementById('restoreNoteBtn');
+            if (note.deleted) {
+                restoreBtn.classList.remove('hidden');
+                restoreBtn.classList.add('flex');
+            } else {
+                restoreBtn.classList.add('hidden');
+                restoreBtn.classList.remove('flex');
+            }
+
+            // تعبئة بيانات المحرر
+            document.getElementById('noteTitleInput').value = note.title || '';
+            document.getElementById('noteBodyEditor').innerHTML = note.content || '';
+            document.getElementById('noteCategorySelect').value = note.category || 'أفكار';
+            document.getElementById('noteDateDisplay').textContent = formatArabicDate(note.updatedAt);
+
+            // تطبيق الخط الخاص بهذه الملاحظة فقط
+            const noteFont = note.fontFamily || '"IBM Plex Sans Arabic", sans-serif';
+            const fontSelect = document.getElementById('noteFontSelect');
+            if (fontSelect) fontSelect.value = noteFont;
+            applyFontToNoteEditor(noteFont);
+
+            updatePinUI(note.pinned);
+            updateLockUI(note.locked);
+            updateCounters();
+            renderNotesList();
+        }
+
+        function closeEditorMobile() {
+            const sidebarPanel = document.getElementById('sidebarPanel');
+            const editorPanel = document.getElementById('editorPanel');
+            if (sidebarPanel) sidebarPanel.classList.remove('hidden');
+            if (editorPanel) {
+                editorPanel.classList.add('hidden');
+                editorPanel.classList.remove('flex');
+            }
+            activeNoteId = null;
+            renderNotesList();
+        }
+
+        function updateEmptyState() {
+            const editorPanel = document.getElementById('editorPanel');
+            const emptyPanel = document.getElementById('emptyStatePanel');
+            const sidebarPanel = document.getElementById('sidebarPanel');
+
+            if (sidebarPanel) sidebarPanel.classList.remove('hidden');
+            if (editorPanel) {
+                editorPanel.classList.add('hidden');
+                editorPanel.classList.remove('flex');
+            }
+            if (emptyPanel) {
+                emptyPanel.classList.remove('hidden');
+                emptyPanel.classList.add('md:flex');
+            }
+        }
+
+        function handleNoteEdit() {
+            if (!activeNoteId) return;
+            const note = notes.find(n => n.id === activeNoteId);
+            if (!note) return;
+
+            note.title = document.getElementById('noteTitleInput').value;
+            note.content = document.getElementById('noteBodyEditor').innerHTML;
+            note.updatedAt = Date.now();
+
+            document.getElementById('noteDateDisplay').textContent = formatArabicDate(note.updatedAt);
+            updateCounters();
+            updateSaveIndicator('saving');
+
+            clearTimeout(saveTimeout);
+            saveTimeout = setTimeout(() => {
+                saveNotesToStorage();
+                renderNotesList();
+            }, 350);
+        }
+
+        function updateNoteCategory(newCat) {
+            if (!activeNoteId) return;
+            const note = notes.find(n => n.id === activeNoteId);
+            if (!note) return;
+
+            note.category = newCat;
+            note.updatedAt = Date.now();
+            saveNotesToStorage();
+            renderNotesList();
+            showToast(`تم نقل الملاحظة إلى تصنيف «${newCat}»`, 'ph-tag');
+        }
+
+        function updateNoteFont(newFont) {
+            if (!activeNoteId) return;
+            const note = notes.find(n => n.id === activeNoteId);
+            if (!note) return;
+
+            note.fontFamily = newFont;
+            note.updatedAt = Date.now();
+            applyFontToNoteEditor(newFont);
+            saveNotesToStorage();
+            renderNotesList();
+
+            const fontNames = {
+                '"IBM Plex Sans Arabic", sans-serif': 'IBM الأساسي',
+                '"Amiri", serif': 'أميري الأدبي',
+                '"Cairo", sans-serif': 'القاهرة العصري',
+                '"Tajawal", sans-serif': 'تجوال الناعم',
+                '"Aref Ruqaa", serif': 'عارف رقعة'
+            };
+            showToast(`تم تغيير خط الملاحظة إلى «${fontNames[newFont] || 'خط مخصص'}»`, 'ph-text-t');
+        }
+
+        function applyFontToNoteEditor(fontFamily) {
+            const titleInput = document.getElementById('noteTitleInput');
+            const bodyEditor = document.getElementById('noteBodyEditor');
+            if (titleInput) titleInput.style.fontFamily = fontFamily;
+            if (bodyEditor) bodyEditor.style.fontFamily = fontFamily;
+        }
+
+        function togglePinCurrentNote() {
+            if (!activeNoteId) return;
+            const note = notes.find(n => n.id === activeNoteId);
+            if (!note) return;
+
+            note.pinned = !note.pinned;
+            updatePinUI(note.pinned);
+            saveNotesToStorage();
+            renderNotesList();
+            showToast(note.pinned ? 'تم تثبيت الملاحظة في الأعلى' : 'تم إلغاء تثبيت الملاحظة', 'ph-push-pin');
+        }
+
+        function updatePinUI(isPinned) {
+            const btn = document.getElementById('pinNoteBtn');
+            const badge = document.getElementById('notePinnedBadge');
+            if (isPinned) {
+                btn.classList.add('bg-terracotta-100', 'text-terracotta-600', 'border-terracotta-400', 'dark:bg-terracotta-400/20', 'dark:text-terracotta-300');
+                btn.innerHTML = `<i class="ph-fill ph-push-pin text-base"></i>`;
+                if (badge) {
+                    badge.classList.remove('hidden');
+                    badge.classList.add('inline-flex');
+                }
+            } else {
+                btn.classList.remove('bg-terracotta-100', 'text-terracotta-600', 'border-terracotta-400', 'dark:bg-terracotta-400/20', 'dark:text-terracotta-300');
+                btn.innerHTML = `<i class="ph ph-push-pin text-base"></i>`;
+                if (badge) {
+                    badge.classList.add('hidden');
+                    badge.classList.remove('inline-flex');
+                }
+            }
+        }
+
+        function updateLockUI(isLocked) {
+            const btn = document.getElementById('lockNoteBtn');
+            const badge = document.getElementById('noteLockedBadge');
+            if (isLocked) {
+                btn.classList.add('bg-terracotta-100', 'text-terracotta-600', 'border-terracotta-400', 'dark:bg-terracotta-400/20', 'dark:text-terracotta-300');
+                btn.innerHTML = `<i class="ph-fill ph-lock-simple text-base"></i>`;
+                if (badge) {
+                    badge.classList.remove('hidden');
+                    badge.classList.add('inline-flex');
+                }
+            } else {
+                btn.classList.remove('bg-terracotta-100', 'text-terracotta-600', 'border-terracotta-400', 'dark:bg-terracotta-400/20', 'dark:text-terracotta-300');
+                btn.innerHTML = `<i class="ph ph-lock-simple text-base"></i>`;
+                if (badge) {
+                    badge.classList.add('hidden');
+                    badge.classList.remove('inline-flex');
+                }
+            }
+        }
+
+        // ==========================================
+        // 4. الحذف والنسخ وأدوات التنسيق والقفل
+        // ==========================================
+        function openDeleteModal() {
+            if (!activeNoteId) return;
+            const note = notes.find(n => n.id === activeNoteId);
+            if (!note) return;
+
+            const titleEl = document.getElementById('deleteModalTitle');
+            const descEl = document.getElementById('deleteModalDesc');
+            const btnEl = document.getElementById('confirmDeleteBtn');
+
+            if (note.deleted) {
+                titleEl.textContent = 'حذف نهائي؟';
+                descEl.textContent = 'هل أنت متأكد من حذف هذه الملاحظة نهائياً؟ لا يمكن التراجع عن هذا الإجراء.';
+                btnEl.textContent = 'حذف نهائي';
+            } else {
+                titleEl.textContent = 'نقل إلى المحذوفات؟';
+                descEl.textContent = 'سيتم نقل الملاحظة إلى قسم المحذوفة، ويمكنك استعادتها في أي وقت.';
+                btnEl.textContent = 'نقل للمحذوفات';
+            }
+
+            const modal = document.getElementById('deleteModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeDeleteModal() {
+            const modal = document.getElementById('deleteModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function confirmDeleteNote() {
+            if (!activeNoteId) return;
+            const note = notes.find(n => n.id === activeNoteId);
+            if (!note) return;
+
+            if (note.deleted) {
+                notes = notes.filter(n => n.id !== activeNoteId);
+                showToast('تم حذف الملاحظة نهائياً', 'ph-trash');
+            } else {
+                note.deleted = true;
+                note.pinned = false;
+                showToast('تم نقل الملاحظة إلى المحذوفة', 'ph-trash');
+            }
+
+            activeNoteId = null;
+            saveNotesToStorage();
+            closeDeleteModal();
+            renderNotesList();
+
+            const remaining = notes.filter(n => currentCategory === 'المحذوفة' ? n.deleted : !n.deleted);
+            if (remaining.length > 0 && window.innerWidth >= 768) {
+                selectNote(remaining[0].id, false);
+            } else {
+                updateEmptyState();
+            }
+        }
+
+        function restoreCurrentNote() {
+            if (!activeNoteId) return;
+            const note = notes.find(n => n.id === activeNoteId);
+            if (!note) return;
+
+            note.deleted = false;
+            saveNotesToStorage();
+            selectNote(note.id, false);
+            showToast('تمت استعادة الملاحظة بنجاح', 'ph-arrow-counter-clockwise');
+        }
+
+        function openLockModal() {
+            if (!activeNoteId) return;
+            const note = notes.find(n => n.id === activeNoteId);
+            if (!note) return;
+
+            const titleEl = document.getElementById('lockModalTitle');
+            const descEl = document.getElementById('lockModalDesc');
+            const inputEl = document.getElementById('setLockPasswordInput');
+            inputEl.value = '';
+
+            if (note.locked) {
+                titleEl.textContent = 'إزالة القفل عن الملاحظة';
+                descEl.textContent = 'أدخل كلمة المرور الحالية لإزالة الحماية عن هذه الملاحظة.';
+            } else {
+                titleEl.textContent = 'قفل الملاحظة بكلمة مرور';
+                descEl.textContent = 'عيّن كلمة مرور لحماية محتوى هذه الملاحظة.';
+            }
+
+            const modal = document.getElementById('lockModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            setTimeout(() => inputEl.focus(), 50);
+        }
+
+        function closeLockModal() {
+            const modal = document.getElementById('lockModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function saveNoteLock() {
+            if (!activeNoteId) return;
+            const note = notes.find(n => n.id === activeNoteId);
+            if (!note) return;
+            const pass = document.getElementById('setLockPasswordInput').value.trim();
+
+            if (!pass) {
+                showToast('يرجى إدخال كلمة مرور صالحة', 'ph-warning-circle');
+                return;
+            }
+
+            if (note.locked) {
+                if (pass !== note.password) {
+                    showToast('كلمة المرور غير صحيحة', 'ph-warning-circle');
+                    return;
+                }
+                note.locked = false;
+                note.password = '';
+                unlockedSessionIds.delete(note.id);
+                showToast('تم إلغاء قفل الملاحظة', 'ph-lock-simple-open');
+            } else {
+                note.locked = true;
+                note.password = pass;
+                unlockedSessionIds.delete(note.id);
+                showToast('تم قفل الملاحظة بنجاح', 'ph-lock-simple');
+            }
+
+            saveNotesToStorage();
+            closeLockModal();
+            selectNote(note.id, false);
+        }
+
+        function unlockCurrentNote(e) {
+            e.preventDefault();
+            if (!activeNoteId) return;
+            const note = notes.find(n => n.id === activeNoteId);
+            if (!note) return;
+
+            const entered = document.getElementById('unlockPasswordInput').value;
+            if (entered === note.password) {
+                unlockedSessionIds.add(note.id);
+                selectNote(note.id, false);
+                showToast('تم فتح قفل الملاحظة', 'ph-lock-simple-open');
+            } else {
+                showToast('كلمة المرور غير صحيحة', 'ph-warning-circle');
+            }
+        }
+
+        function copyNoteContent() {
+            const note = notes.find(n => n.id === activeNoteId);
+            if (note && note.locked && !unlockedSessionIds.has(note.id)) {
+                showToast('افتح قفل الملاحظة أولاً لنسخها', 'ph-lock-simple');
+                return;
+            }
+            const title = document.getElementById('noteTitleInput').value.trim();
+            const bodyText = document.getElementById('noteBodyEditor').innerText.trim();
+            const fullText = title ? `${title}\n\n${bodyText}` : bodyText;
+
+            if (!fullText) {
+                showToast('الملاحظة فارغة، لا يوجد نص لنسخه', 'ph-warning-circle');
+                return;
+            }
+
+            const tempArea = document.createElement('textarea');
+            tempArea.value = fullText;
+            document.body.appendChild(tempArea);
+            tempArea.select();
+            try {
+                document.execCommand('copy');
+                showToast('تم نسخ نص الملاحظة إلى الحافظة', 'ph-copy');
+            } catch (err) {
+                showToast('تعذر النسخ التلقائي', 'ph-warning-circle');
+            }
+            document.body.removeChild(tempArea);
+        }
+
+        function exportNotePDF() {
+            const note = notes.find(n => n.id === activeNoteId);
+            if (!note) return;
+            if (note.locked && !unlockedSessionIds.has(note.id)) {
+                showToast('افتح قفل الملاحظة أولاً لتصديرها', 'ph-lock-simple');
+                return;
+            }
+            window.print();
+        }
+
+        function formatText(command) {
+            const editor = document.getElementById('noteBodyEditor');
+            editor.focus();
+            document.execCommand(command, false, null);
+            handleNoteEdit();
+        }
+
+        function toggleHeading() {
+            const editor = document.getElementById('noteBodyEditor');
+            editor.focus();
+            const currentBlock = document.queryCommandValue('formatBlock');
+            if (currentBlock && currentBlock.toLowerCase() === 'h2') {
+                document.execCommand('formatBlock', false, 'div');
+            } else {
+                document.execCommand('formatBlock', false, 'h2');
+            }
+            handleNoteEdit();
+        }
+
+        function toggleBlockquote() {
+            const editor = document.getElementById('noteBodyEditor');
+            editor.focus();
+            const currentBlock = document.queryCommandValue('formatBlock');
+            if (currentBlock && currentBlock.toLowerCase() === 'blockquote') {
+                document.execCommand('formatBlock', false, 'div');
+            } else {
+                document.execCommand('formatBlock', false, 'blockquote');
+            }
+            handleNoteEdit();
+        }
+
+        function insertChecklist() {
+            const editor = document.getElementById('noteBodyEditor');
+            editor.focus();
+            const checklistHtml = `<div class="checklist-item"><input type="checkbox" class="checklist-checkbox"><span class="checklist-text">مهمة جديدة...</span></div><div><br></div>`;
+            document.execCommand('insertHTML', false, checklistHtml);
+            handleNoteEdit();
+        }
+
+        function handleEditorClick(e) {
+            if (e.target && e.target.classList.contains('checklist-checkbox')) {
+                const item = e.target.closest('.checklist-item');
+                if (e.target.checked) {
+                    e.target.setAttribute('checked', 'checked');
+                    if (item) item.classList.add('completed');
+                } else {
+                    e.target.removeAttribute('checked');
+                    if (item) item.classList.remove('completed');
+                }
+                handleNoteEdit();
+            }
+        }
+
+        function triggerImageUpload() {
+            const input = document.getElementById('imageFileInput');
+            if (input) input.click();
+        }
+
+        function handleImageUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const editor = document.getElementById('noteBodyEditor');
+                editor.focus();
+                const imgHtml = `<img src="${e.target.result}" alt="صورة مرفقة"><div><br></div>`;
+                document.execCommand('insertHTML', false, imgHtml);
+                handleNoteEdit();
+                showToast('تم إدراج الصورة داخل الملاحظة', 'ph-image');
+            };
+            reader.readAsDataURL(file);
+            event.target.value = '';
+        }
+
+        function highlightText() {
+            const selection = window.getSelection();
+            if (!selection || selection.isCollapsed || selection.toString().trim() === '') {
+                showToast('يرجى تحديد جزء من النص أولاً لتمييزه', 'ph-highlighter');
+                return;
+            }
+            const editor = document.getElementById('noteBodyEditor');
+            editor.focus();
+            document.execCommand('hiliteColor', false, '#F6EAE6');
+            handleNoteEdit();
+        }
+
+        // ==========================================
+        // 5. البحث والتصفية وعرض القائمة
+        // ==========================================
+        function handleSearch(val) {
+            searchQuery = val.trim().toLowerCase();
+            const clearBtn = document.getElementById('clearSearchBtn');
+            if (searchQuery.length > 0) {
+                clearBtn.classList.remove('hidden');
+            } else {
+                clearBtn.classList.add('hidden');
+            }
+            renderNotesList();
+        }
+
+        function clearSearch() {
+            const input = document.getElementById('searchInput');
+            input.value = '';
+            handleSearch('');
+            input.focus();
+        }
+
+        function setCategoryFilter(cat) {
+            currentCategory = cat;
+            renderCategoryButtons();
+            renderNotesList();
+        }
+
+        function renderCategoryButtons() {
+            const buttons = document.querySelectorAll('.cat-btn');
+            buttons.forEach(btn => {
+                const cat = btn.getAttribute('data-cat');
+                if (cat === currentCategory) {
+                    btn.className = 'cat-btn active px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-terracotta-400 text-white shadow-sm transition-all shrink-0 cursor-pointer';
+                } else {
+                    btn.className = 'cat-btn px-3.5 py-1.5 rounded-xl text-xs font-medium bg-terracotta-50 dark:bg-oled-card text-stone-600 dark:text-stone-400 hover:bg-terracotta-100 dark:hover:bg-oled-hover border border-terracotta-200/50 dark:border-stone-900 transition-all shrink-0 cursor-pointer';
+                }
+            });
+        }
+
+        function renderNotesList() {
+            const container = document.getElementById('notesListContainer');
+            const countLabel = document.getElementById('notesCountLabel');
+            if (!container || !countLabel) return;
+
+            // تصفية الملاحظات (نشطة أو محذوفة)
+            let filtered = notes.filter(note => {
+                if (currentCategory === 'المحذوفة') {
+                    if (!note.deleted) return false;
+                } else {
+                    if (note.deleted) return false;
+                    if (currentCategory !== 'الكل' && note.category !== currentCategory) return false;
+                }
+                const plainText = note.locked ? '' : stripHtml(note.content || '').toLowerCase();
+                const titleText = (note.title || '').toLowerCase();
+                const matchQuery = !searchQuery || titleText.includes(searchQuery) || plainText.includes(searchQuery);
+                return matchQuery;
+            });
+
+            // ترتيب: المثبتة أولاً ثم الأحدث
+            filtered.sort((a, b) => {
+                if (a.pinned && !b.pinned) return -1;
+                if (!a.pinned && b.pinned) return 1;
+                return b.updatedAt - a.updatedAt;
+            });
+
+            // تحديث العداد
+            countLabel.textContent = filtered.length === 0 ? 'لا توجد ملاحظات' :
+                                     filtered.length === 1 ? 'ملاحظة واحدة' : 
+                                     filtered.length === 2 ? 'ملاحظتان' : 
+                                     `${filtered.length} ملاحظات`;
+
+            if (filtered.length === 0) {
+                const isFiltering = searchQuery.length > 0 || (currentCategory !== 'الكل' && currentCategory !== 'المحذوفة');
+                const isTrash = currentCategory === 'المحذوفة';
+                container.innerHTML = isTrash ? `
+                    <div class="py-12 px-4 text-center">
+                        <div class="w-12 h-12 rounded-2xl bg-terracotta-50 dark:bg-oled-card mx-auto flex items-center justify-center text-terracotta-400 mb-3 border border-terracotta-100 dark:border-terracotta-400/20">
+                            <i class="ph ph-trash text-2xl"></i>
+                        </div>
+                        <p class="text-sm font-medium text-stone-600 dark:text-stone-300 mb-1">سلة المحذوفات فارغة</p>
+                        <p class="text-xs text-stone-400 dark:text-stone-500">الملاحظات التي تحذفها ستظهر هنا</p>
+                    </div>
+                ` : isFiltering ? `
+                    <div class="py-12 px-4 text-center">
+                        <div class="w-12 h-12 rounded-2xl bg-terracotta-50 dark:bg-oled-card mx-auto flex items-center justify-center text-terracotta-400 mb-3 border border-terracotta-100 dark:border-terracotta-400/20">
+                            <i class="ph ph-magnifying-glass text-2xl"></i>
+                        </div>
+                        <p class="text-sm font-medium text-stone-600 dark:text-stone-300 mb-1">لا توجد ملاحظات مطابقة</p>
+                        <p class="text-xs text-stone-400 dark:text-stone-500">جرب تغيير كلمة البحث أو التصنيف</p>
+                    </div>
+                ` : `
+                    <div class="py-16 px-5 text-center flex flex-col items-center justify-center">
+                        <div class="w-14 h-14 rounded-2xl bg-terracotta-50 dark:bg-oled-card flex items-center justify-center text-terracotta-400 mb-4 border border-terracotta-200/70 dark:border-terracotta-400/20 shadow-luxury-sm">
+                            <i class="ph-duotone ph-note-pencil text-3xl"></i>
+                        </div>
+                        <p class="text-base font-bold text-stone-800 dark:text-stone-200 mb-1.5">لا توجد ملاحظات بعد</p>
+                        <p class="text-xs text-stone-400 dark:text-stone-500 mb-5 leading-relaxed max-w-[220px]">قائمتك نظيفة وجاهزة، أضف ملاحظتك الأولى الآن لتبدأ التدوين</p>
+                        <button onclick="createNewNote()" class="px-4 py-2.5 rounded-xl bg-terracotta-400 hover:bg-terracotta-500 active:scale-95 text-white text-xs font-semibold shadow-luxury-sm transition-all cursor-pointer flex items-center gap-1.5">
+                            <i class="ph-bold ph-plus"></i>
+                            <span>إنشاء أول ملاحظة</span>
+                        </button>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = filtered.map(note => {
+                const isActive = note.id === activeNoteId;
+                const displayTitle = note.title && note.title.trim() ? escapeHtml(note.title.trim()) : 'ملاحظة بدون عنوان';
+                const snippet = note.locked ? '🔒 ملاحظة محمية بكلمة مرور...' : (stripHtml(note.content || '').trim() || 'لا يوجد محتوى إضافي...');
+                const catEmoji = getCategoryEmoji(note.category);
+                const cardFont = note.fontFamily || '"IBM Plex Sans Arabic", sans-serif';
+
+                return `
+                    <div onclick="selectNote('${note.id}', true)" class="group p-4 rounded-2xl border transition-all cursor-pointer ${
+                        isActive 
+                        ? 'bg-terracotta-100/90 dark:bg-oled-card border-terracotta-400 dark:border-terracotta-400 shadow-luxury-sm ring-1 ring-terracotta-400/30' 
+                        : 'bg-white dark:bg-oled-card/60 border-terracotta-100 dark:border-oled-border hover:border-terracotta-300/60 dark:hover:border-terracotta-400/40 hover:bg-terracotta-50/70 dark:hover:bg-oled-hover'
+                    }">
+                        <div class="flex items-start justify-between gap-2 mb-1.5">
+                            <h3 style="font-family: ${cardFont};" class="font-bold text-sm text-stone-900 dark:text-stone-100 line-clamp-1 group-hover:text-terracotta-700 dark:group-hover:text-terracotta-300 transition-colors">
+                                ${displayTitle}
+                            </h3>
+                            <div class="flex items-center gap-1 shrink-0 mt-0.5">
+                                ${note.locked ? `<i class="ph-fill ph-lock-simple text-terracotta-500 dark:text-terracotta-400 text-xs"></i>` : ''}
+                                ${note.pinned ? `<i class="ph-fill ph-push-pin text-gold-500 dark:text-gold-400 text-xs"></i>` : ''}
+                            </div>
+                        </div>
+                        <p style="font-family: ${cardFont};" class="text-xs text-stone-500 dark:text-stone-400 line-clamp-2 mb-3 leading-relaxed">
+                            ${escapeHtml(snippet)}
+                        </p>
+                        <div class="flex items-center justify-between text-[11px]">
+                            <span class="px-2.5 py-0.5 rounded-lg bg-terracotta-50 dark:bg-oled-bg text-terracotta-700 dark:text-terracotta-300 border border-terracotta-200/50 dark:border-terracotta-400/20 font-medium">
+                                ${catEmoji} ${escapeHtml(note.category || 'أفكار')}
+                            </span>
+                            <span class="text-stone-400 dark:text-stone-500">
+                                ${formatShortDate(note.updatedAt)}
+                            </span>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // ==========================================
+        // 6. أدوات مساعدة (التاريخ، العدادات، الإشعارات)
+        // ==========================================
+        function updateCounters() {
+            const bodyEl = document.getElementById('noteBodyEditor');
+            const text = (bodyEl ? bodyEl.innerText : '').trim();
+            const chars = text.length;
+            const words = text ? text.split(/\s+/).filter(w => w.length > 0).length : 0;
+
+            document.getElementById('wordCount').textContent = words;
+            document.getElementById('charCount').textContent = chars;
+        }
+
+        function formatArabicDate(timestamp) {
+            try {
+                const date = new Date(timestamp);
+                const datePart = new Intl.DateTimeFormat('ar-SA', {
+                    weekday: 'long',
+                    day: 'numeric',
+                    month: 'long',
+                    year: 'numeric'
+                }).format(date);
+                const timePart = new Intl.DateTimeFormat('ar-SA', {
+                    hour: '2-digit',
+                    minute: '2-digit'
+                }).format(date);
+                return `${datePart} في ${timePart}`;
+            } catch (e) {
+                return 'الآن';
+            }
+        }
+
+        function formatShortDate(timestamp) {
+            try {
+                const date = new Date(timestamp);
+                return new Intl.DateTimeFormat('ar-SA', {
+                    day: 'numeric',
+                    month: 'short',
+                    hour: '2-digit',
+                    minute: '2-digit'
+                }).format(date);
+            } catch (e) {
+                return '';
+            }
+        }
+
+        function getCategoryEmoji(cat) {
+            const map = {
+                'أفكار': '💡',
+                'مهام': '✅',
+                'شخصي': '✨',
+                'عمل': '💼'
+            };
+            return map[cat] || '📝';
+        }
+
+        function stripHtml(html) {
+            const tmp = document.createElement('div');
+            tmp.innerHTML = html;
+            return tmp.textContent || tmp.innerText || '';
+        }
+
+        function escapeHtml(str) {
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
+        let toastTimer = null;
+        function showToast(message, iconClass = 'ph-check-circle') {
+            const toast = document.getElementById('toastNotification');
+            const msgEl = document.getElementById('toastMessage');
+            const iconEl = document.getElementById('toastIcon');
+            if (!toast || !msgEl || !iconEl) return;
+
+            msgEl.textContent = message;
+            iconEl.className = `ph-fill ${iconClass} text-terracotta-400 text-lg`;
+
+            toast.classList.remove('opacity-0', 'translate-y-4');
+            toast.classList.add('opacity-100', 'translate-y-0');
+
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-4');
+                toast.classList.remove('opacity-100', 'translate-y-0');
+            }, 2600);
+        }
+
+        // ==========================================
+        // 7. تهيئة التطبيق عند التحميل
+        // ==========================================
+        window.onload = function () {
+            initTheme();
+            loadNotes();
+            renderNotesList();
+
+            const activeNotes = notes.filter(n => !n.deleted);
+            if (activeNotes.length > 0 && window.innerWidth >= 768) {
+                selectNote(activeNotes[0].id, false);
+            } else {
+                updateEmptyState();
+            }
+        };
+    </script>
+
+</body></html>
